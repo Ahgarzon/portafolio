@@ -20,3 +20,26 @@
 
 /* Dos formas de iniciar la conversación, adaptables a cada pantalla. */
 .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.contact-actions .button{margin-top:0}.contact-actions .button-whatsapp{background:transparent;color:var(--on-dark);border:1px solid var(--on-dark-muted)}.contact-actions .button-whatsapp:hover{background:#ffffff14;color:var(--on-dark)}
+
+.sell-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: clamp(24px, 4vw, 48px);
+  background: #edf5f7;
+  border: 1px solid #d6e7ea;
+  border-radius: var(--radius);
+}
+
+.sell-feature h3 {
+  margin-block: 10px 12px;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 550;
+}
+
+.sell-feature p:last-child {
+  max-width: 600px;
+}

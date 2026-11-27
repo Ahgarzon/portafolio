@@ -1,0 +1,235 @@
+.sell-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding-block: clamp(40px, 7vw, 96px);
+}
+
+.sell-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 24px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.sell-name {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.sell-hero h1 {
+  font-size: clamp(42px, 5.6vw, 78px);
+  line-height: 1.04;
+  text-wrap: initial;
+}
+
+.sell-lead {
+  max-width: 580px;
+  margin-top: 24px;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.55;
+}
+
+.sell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 30px;
+}
+
+.sell-journey {
+  padding: clamp(24px, 4vw, 42px);
+  background: #edf5f7;
+  border: 1px solid #d6e7ea;
+  border-radius: var(--radius);
+}
+
+.sell-journey h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  text-wrap: initial;
+}
+
+.sell-journey ol {
+  margin: 24px 0 0;
+  padding-left: 24px;
+}
+
+.sell-journey li {
+  padding: 13px 0 13px 8px;
+  border-top: 1px solid #ccdde0;
+}
+
+.sell-journey li:last-child {
+  padding-bottom: 0;
+}
+
+.sell-journey li::marker {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.sell-journey li span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sell-section {
+  padding-block: clamp(52px, 7vw, 88px);
+}
+
+.sell-heading {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.sell-heading h2,
+.sell-contact h2 {
+  font-size: clamp(34px, 4.2vw, 56px);
+  text-wrap: initial;
+}
+
+.sell-heading p {
+  max-width: 650px;
+  margin-top: 14px;
+}
+
+.sell-demo {
+  background: var(--surface);
+}
+
+.sell-captures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 3vw, 36px);
+  max-width: 960px;
+}
+
+.sell-captures figure {
+  padding: clamp(14px, 2.4vw, 24px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.sell-captures h3,
+.sell-functions h3 {
+  font-size: 22px;
+  letter-spacing: -.025em;
+}
+
+.sell-captures figcaption p,
+.sell-functions p {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.sell-image {
+  display: block;
+}
+
+.sell-enlarge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sell-image:hover .sell-enlarge {
+  text-decoration: underline;
+}
+
+.sell-image img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.sell-functions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 5vw, 64px);
+}
+
+.sell-functions article {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.sell-benefits {
+  background: #edf5f7;
+}
+
+.sell-benefits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(20px, 6vw, 88px);
+}
+
+.sell-benefits dl {
+  margin: 0;
+}
+
+.sell-benefits dl div {
+  padding-block: 16px;
+  border-top: 1px solid #ccdde0;
+}
+
+.sell-benefits dt {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.sell-benefits dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.sell-implementation {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sell-contact {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+.sell-contact p {
+  max-width: 650px;
+  margin-top: 16px;
+  color: var(--on-dark-muted);
+}
+
+.sell-contact a:focus-visible {
+  outline-color: var(--on-dark);
+}
+
+@media (max-width: 760px) {
+  .sell-hero,
+  .sell-captures,
+  .sell-benefits-grid,
+  .sell-implementation {
+    grid-template-columns: 1fr;
+  }
+
+  .sell-benefits .sell-heading {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .sell-functions {
+    grid-template-columns: 1fr;
+  }
+}
