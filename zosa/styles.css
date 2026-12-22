@@ -150,3 +150,7 @@
     font-weight: 650;
   }
 }
+
+.boro-row .boro-lead{font-size:21px;line-height:1.45;color:var(--ink);font-weight:600;margin-bottom:12px}
+.other-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.other-cases{grid-template-columns:1fr}}
