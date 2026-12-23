@@ -100,8 +100,13 @@
 
     oir.addEventListener('click', function () {
       if (!audio.paused) { audio.pause(); return; }
-      audio.play().then(function () { rotulo.textContent = 'Pausar'; nota.textContent = ''; })
-        .catch(function () { nota.textContent = 'El audio no cargó. Aquí mismo puedes leer lo que se dice en la llamada.'; });
+      rotulo.textContent = 'Cargando…'; nota.textContent = '';
+      audio.play().then(function () { rotulo.textContent = 'Pausar'; })
+        .catch(function (e) {
+          if (e && e.name === 'AbortError') return; // la pausaron antes de que cargara
+          parar();
+          nota.textContent = 'El audio no cargó. Aquí mismo puedes leer lo que se dice en la llamada.';
+        });
     });
     audio.addEventListener('pause', parar);
     audio.addEventListener('ended', function () { audio.currentTime = 0; oir.style.setProperty('--va', '0%'); });
