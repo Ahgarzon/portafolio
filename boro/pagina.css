@@ -65,7 +65,7 @@ section{position:relative;isolation:isolate}
 .guion .sigue{display:block;margin-top:7px;font-size:clamp(23px,6.3vw,28px);font-weight:560;line-height:1.14;letter-spacing:-.03em;color:#dbe9f7}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
 .portada .acciones{flex-wrap:nowrap}.portada .acciones .boton{flex:1 1 auto;padding:0 16px}
-.abre-wa{margin-top:10px;font-size:var(--f-nota);color:var(--suave)}
+.abre-wa{margin-top:10px;font-size:var(--f-nota);color:var(--suave);text-wrap:balance}
 .entrada{margin-top:18px;color:var(--suave)}
 
 /* 2 · la proyección */
