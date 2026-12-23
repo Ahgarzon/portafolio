@@ -29,6 +29,6 @@ This repository contains personal portfolio material. Project demonstrations, pi
 
 For professional opportunities: [LinkedIn](https://www.linkedin.com/in/angel-garz%C3%B3n-sarzosa-334014337/) · [Email](mailto:angelgarzonsarzosa@gmail.com).
 
-## Boro AIOS
+## Boro
 
-[Boro AIOS](https://angelszs.site/boroaios/) lives in `boroaios/`. The previous `/jarvis3d/` URL redirects here; its media remain available for existing shared links.
+[Boro](https://angelszs.site/boro/) lives in `boro/`. Its `instagram/`, `tiktok/` and `youtube/` pages are generated copies: edit `boro/index.html` and run `python boro/_copias.py`. The previous `/boroaios/` and `/jarvis3d/` URLs redirect there; their media stay because `/jarvis/` and existing shared links still use them.
