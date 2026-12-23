@@ -1,63 +1,357 @@
 <!doctype html>
-<!-- instagram/, tiktok/ y youtube/ son copias de este archivo. Si cambias algo: python boro/_copias.py -->
+<!-- instagram/, tiktok/, youtube/ y facebook/ son copias de este archivo. Si cambias algo: python boro/_copias.py -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<base href="../">
 <meta name="robots" content="noindex">
-<title>Boro · No suelta la tarea hasta que quede</title>
-<meta name="description" content="Boro es una IA que ya usamos en ZOSA. Buscamos los primeros equipos: mira un ejemplo de cómo llevaría una entrega, de lunes a viernes.">
+<title>Boro · Tu asistente con inteligencia artificial</title>
+<meta name="description" content="Boro te recuerda por WhatsApp lo que prometiste, prepara tus documentos y trabaja en tu computador mientras estás en la calle. Háblale o escríbele como a una persona.">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#060c1c">
+<meta name="theme-color" content="#050b1a">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://angelszs.site/boro/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://angelszs.site/boro/">
-<meta property="og:title" content="Boro no suelta la tarea hasta que quede">
-<meta property="og:description" content="Ya la usamos en ZOSA y buscamos los primeros equipos. Mira cómo trabajaría con el tuyo, de lunes a viernes.">
+<meta property="og:title" content="Boro te recuerda por WhatsApp y trabaja en tu computador">
+<meta property="og:description" content="Prepara tus documentos, encuentra tus archivos y te pregunta en qué quedó cada cosa. Mira cómo lo hace.">
 <meta property="og:image" content="https://angelszs.site/boro/assets/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boro, un castor con gafas y armadura, y la frase: Pídeselo a Boro">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icono.png">
-<link rel="apple-touch-icon" href="assets/icono.png">
-<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="pagina.css">
-<script src="pagina.js" defer></script>
+<link rel="icon" href="../assets/icono.png">
+<link rel="apple-touch-icon" href="../assets/icono.png">
+<link rel="preload" href="../assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../boro-vivo.css">
+<link rel="stylesheet" href="../pagina.css">
+<script src="../llegada.js" type="module"></script>
+<script src="../pagina.js" type="module"></script>
 </head>
-<body class="entrada">
-<main class="pagina">
-  <p class="marca"><b>Boro</b><span>IA que ya usamos en ZOSA</span></p>
-  <h1>Tú dejas la tarea. <span>Boro no la suelta hasta que quede.</span></h1>
-  <span class="figura"><img src="assets/boro.webp" width="560" height="415" alt="Boro, un castor con gafas y armadura" fetchpriority="high"><img class="boca" src="assets/boca.webp" width="153" height="88" alt=""></span>
+<body>
+<svg class="familia" aria-hidden="true"><symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-camara" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="m15 11 6-3.5v9L15 13"/></symbol><symbol id="i-lista" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol><symbol id="i-ventana" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18M6 7h.01M8.6 7h.01"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.01"/></symbol><symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol><symbol id="i-envia" viewBox="0 0 24 24"><path d="M5 4.5 20 12 5 19.5 7.5 12z"/><path d="M7.5 12H20"/></symbol><symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-noche" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol><symbol id="i-listo" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></symbol><symbol id="i-suena" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></symbol><symbol id="i-corre" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="m19 11-7.500 7.500a4.600 4.600 0 0 1-6.500-6.500L12.500 4.500a3 3 0 0 1 4.300 4.300L9.500 16a1.500 1.500 0 0 1-2.100-2.100L14 7.300"/></symbol><symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol></svg>
+<a class="salta" href="#pidele">¿Qué le pedirías primero?</a>
+<header class="barra" id="inicio">
+<a class="marca" href="#inicio"><img src="../assets/luna-chica.webp" width="96" height="96" alt="">Boro</a>
+<nav class="enlaces" aria-label="Secciones"><a href="#hace">Qué hace</a><a href="#video">Video</a><a href="#equipo">Con tu equipo</a><a href="#empieza">Cómo empiezas</a><a href="#preguntas">Preguntas</a></nav>
+<details class="menu"><summary>Menú</summary><nav aria-label="Menú"><a href="#hace">Qué hace</a><a href="#video">Video</a><a href="#equipo">Con tu equipo</a><a href="#empieza">Cómo empiezas</a><a href="#preguntas">Preguntas</a></nav></details>
+<a class="boton chico" href="https://api.whatsapp.com/send?phone=573237451221&amp;text=Hola%2C%20%C3%81ngel.%20Vi%20la%20p%C3%A1gina%20de%20Boro%20en%20TikTok.%20Quiero%20mi%20Boro.">Quiero mi Boro</a>
+</header>
+<main>
 
-  <section class="caso">
-    <h2 class="rotulo"><span>Así trabajaría con tu equipo</span> <em>Ejemplo</em></h2>
-    <p class="hoy">Hoy recuerda y avisa. <span>Buscamos los primeros equipos.</span></p>
-    <p class="tu"><b>Tú a Boro, el lunes, por WhatsApp</b> La campaña sale el viernes a las&nbsp;3. Laura hace el arte y Nico, el video.</p>
-    <ol>
-      <li class="paso"><abbr title="Lunes">Lun</abbr><div><strong>Les manda lo que necesitan</strong><p class="van"><span><i aria-hidden="true">L</i>Laura: el logo</span> <span><i class="n" aria-hidden="true">N</i>Nico: el guion</span></p></div></li>
-      <li class="paso"><abbr title="Martes">Mar</abbr><div><strong>Resuelve la duda de Nico</strong><p class="dice"><span class="duda">«¿Va vertical?»</span> «Sí, lo pidió el cliente.»</p></div></li>
-      <li class="paso"><abbr title="Martes">Mar</abbr><div><strong>Le recuerda a Laura</strong><p class="dice">«Sale el viernes. ¿Cómo va el arte?»</p></div></li>
-      <li class="paso"><abbr title="Miércoles">Mié</abbr><div><strong>Te avisa a tiempo</strong><p class="dice">«Falta el sí del cliente. Quedan dos días.»</p></div></li>
-      <li class="paso fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 18.300 3.700 12.400l2-2 3.900 3.900 8.700-8.700 2 2Z"/></svg><div><strong>Sale el viernes, como prometiste</strong></div></li>
-    </ol>
-  </section>
+<section class="portada" aria-labelledby="t-portada">
+<picture class="plano"><source media="(min-width:1000px)" srcset="../assets/noche-ancha.webp" width="1600" height="1000"><img src="../assets/noche-alta.webp" width="900" height="900" alt="" fetchpriority="high"></picture>
+<div class="actor"><span class="boro" id="boro-portada"><img src="../assets/boro.webp" srcset="../assets/boro-chico.webp 320w, ../assets/boro.webp 800w" sizes="160px" width="800" height="1200" alt="Boro, un castor con gafas y armadura" fetchpriority="high"></span></div>
+<ul class="avisos">
+<li><svg class="i" aria-hidden="true"><use href="#i-campana"/></svg><span><b>9:00 a. m.</b> Mandarle el contrato a Marta</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Informe de la reunión.docx</b> Listo para revisar</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg><span><b>Contrato de Marta</b> Cerrado</span></li>
+</ul>
+<button type="button" class="oir" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-suena"/></svg>Escuchar a Boro</button>
+<div class="guion">
+<p class="sello">Inteligencia artificial que ya usamos en ZOSA</p>
+<h1 id="t-portada"><span class="grito">Pídeselo a Boro,</span> <span class="sigue">el asistente que te recuerda por WhatsApp y trabaja en tu computador</span></h1>
+<div class="acciones"><a class="boton" href="https://api.whatsapp.com/send?phone=573237451221&amp;text=Hola%2C%20%C3%81ngel.%20Vi%20la%20p%C3%A1gina%20de%20Boro%20en%20TikTok.%20Quiero%20mi%20Boro.">Quiero mi Boro</a><a class="boton hueco" href="#video"><svg class="i" aria-hidden="true"><use href="#i-corre"/></svg>Ver el video</a></div>
+<p class="abre-wa">Se abre WhatsApp y te contesta Ángel.</p>
+<p class="entrada">Te escribe a la hora que le digas y en la noche te pregunta en qué quedó cada cosa. Desde el celular le pides un documento, o el archivo que dejaste en el computador de la oficina.</p>
+</div>
+</section>
 
-  <section class="hoja">
-    <h2 class="que">¿Qué entrega se te atrasó?</h2>
-    <p class="trato">Vemos contigo desde qué día se notaba.</p>
-    <a class="boton" href="https://api.whatsapp.com/send?phone=573237451221&amp;text=Hola%2C%20%C3%81ngel.%20Vi%20la%20p%C3%A1gina%20de%20Boro%20en%20TikTok.%20Se%20me%20atras%C3%B3%20una%20entrega%20y%20quiero%20ver%20desde%20qu%C3%A9%20d%C3%ADa%20se%20notaba.">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.300 21.700l4.900-1.300A9.700 9.700 0 1 0 12 2.200Zm0 17.700c-1.500 0-2.900-.4-4.100-1.100l-.3-.2-2.900.8.8-2.800-.2-.3A8 8 0 1 1 12 19.900Zm4.400-5.900c-.2-.1-1.400-.7-1.600-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.500 6.500 0 0 1-3.300-2.800c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.7-1.800c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.300 1 2.500c.1.2 1.700 2.600 4.200 3.700 1.600.6 2.200.7 2.900.6.500-.1 1.400-.6 1.600-1.100.2-.6.2-1 .1-1.100 0-.1-.2-.2-.4-.3Z"/></svg>
-      Escribir por WhatsApp
-    </a>
-    <div role="status"><p class="ayuda" hidden>¿WhatsApp no se abre? Escríbenos al <b>+57&nbsp;323&nbsp;745&nbsp;1221</b><span>, o toca los tres puntos de arriba y abre esta página en tu navegador</span>.</p></div>
-    <p class="chica">Contesta Ángel Garzón, de ZOSA: <b>+57&nbsp;323&nbsp;745&nbsp;1221</b>.<br>Usa tus datos para responderte u ofrecerte Boro.</p>
-    <p class="otras"><a href="https://cal.com/angel-garzon-sarzosa-faectq/diagnostico-con-angel?utm_source=tiktok">Videollamada de 30 min</a> <a href="datos/#tiktok">Tus datos y derechos</a></p>
-  </section>
+<section class="proyeccion" id="video" aria-labelledby="t-video">
+<div class="rotulo"><h2 id="t-video">Un minuto con Boro</h2><p>Le pides algo y él lo hace. Mira cómo se ve.</p></div>
+<div class="pantalla">
+<video preload="none" controls playsinline width="1920" height="1080"><source media="(max-width:699px)" src="../assets/boro-vertical.mp4" type="video/mp4"><source src="../assets/boro.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="../assets/boro.vtt"></video>
+<picture class="afiche"><source media="(max-width:699px)" srcset="../assets/portada-vertical.webp" width="720" height="1280"><img src="../assets/boro-video-ancho.webp" width="1120" height="630" alt="Portada del video de Boro" loading="lazy"></picture>
+<button type="button" class="proyecta" aria-label="Reproducir el video: Un minuto con Boro"><svg class="i" aria-hidden="true"><use href="#i-corre"/></svg></button>
+</div>
+<p class="nota">Demostración con datos de ejemplo. Voz y personaje hechos con IA.</p>
+</section>
+
+<section class="pidele" id="pidele" aria-labelledby="t-pidele">
+<img src="../assets/oficina.webp" width="1600" height="1000" alt="" loading="lazy" class="plano">
+<div class="set">
+<div class="guia">
+<h2 id="t-pidele">¿Qué le pedirías primero?</h2>
+<p class="baja">Toca una frase y mira qué hace.</p>
+<ul class="frases"><li><button type="button" data-escena="e1" aria-controls="e1" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-campana"/></svg><span>Que no se me olvide</span></button></li><li><button type="button" data-escena="e2" aria-controls="e2" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span>Un documento listo</span></button></li><li><button type="button" data-escena="e3" aria-controls="e3" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-lupa"/></svg><span>Un archivo que dejé en la oficina</span></button></li><li><button type="button" data-escena="e4" aria-controls="e4" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-camara"/></svg><span>Una reunión con su enlace</span></button></li><li><button type="button" data-escena="e5" aria-controls="e5" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-lista"/></svg><span>Saber qué tengo pendiente</span></button></li><li><button type="button" data-escena="e6" aria-controls="e6" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>Entender un contrato</span></button></li><li><button type="button" data-escena="e7" aria-controls="e7" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-ventana"/></svg><span>Una página para mi negocio</span></button></li><li><button type="button" data-escena="e8" aria-controls="e8" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-alerta"/></svg><span>Algo que no puede esperar</span></button></li></ul>
+</div>
+<div class="toma">
+<div class="actor2"><span class="boro" id="boro-escena"><img src="../assets/boro.webp" srcset="../assets/boro-chico.webp 320w, ../assets/boro.webp 800w" sizes="160px" width="800" height="1200" alt="Boro, un castor con gafas y armadura" loading="lazy"></span></div>
+<div class="cuadro">
+<article class="escena wa activa" id="e1">
+<h3 class="frase">Que no se me olvide</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>WhatsApp</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>Mañana a las nueve recuérdame mandarle el contrato a Marta.</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Anotado. Mañana a las 9:00 a. m. te escribo.</div>
+<p class="corte paso"><svg class="i" aria-hidden="true"><use href="#i-sol"/></svg>Al día siguiente, 9:00 a. m.</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b><strong>9:00 a. m.</strong> Marta: mandarle el contrato. Cuando quede, escríbeme «listo».</div>
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>listo</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Cerrado: contrato de Marta.</div>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Mensaje</span><i class="va"><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i></div>
+</article>
+<article class="escena ap" id="e2">
+<h3 class="frase">Un documento listo</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>En el navegador</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>Hazme un informe en Word con estos tres puntos y súbelo aquí.</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Listo. Quedó con título, los tres puntos y un cierre.</div>
+<figure class="archivo  paso"><img src="../assets/informe.webp" srcset="../assets/informe-chico.webp 330w, ../assets/informe.webp 540w" sizes="286px" width="540" height="699" alt="Primera página del informe, con lo que se acordó y lo que falta" loading="lazy"><figcaption><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><b>Informe de la reunión.docx</b></figcaption></figure>
+<p class="tiempo paso"><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg>35 segundos en nuestra prueba</p>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Escribe o habla con Boro…</span><i><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i><i class="va"><svg class="i" aria-hidden="true"><use href="#i-envia"/></svg></i></div>
+</article>
+<article class="escena ap" id="e3">
+<h3 class="frase">Un archivo que dejé en la oficina</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>En el navegador del celular</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>Busca en mi computador la propuesta de Cumbres y mándamela.</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>La encontré en tus documentos. Aquí la tienes.</div>
+<figure class="archivo medio paso"><img src="../assets/propuesta.webp" srcset="../assets/propuesta-chico.webp 330w, ../assets/propuesta.webp 540w" sizes="286px" width="540" height="699" alt="Portada de la propuesta: Campaña de fin de año para Cumbres" loading="lazy"><figcaption><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><b>Propuesta Cumbres.pdf</b></figcaption></figure>
+<p class="tiempo paso"><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg>78 segundos en nuestra prueba</p>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Escribe o habla con Boro…</span><i><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i><i class="va"><svg class="i" aria-hidden="true"><use href="#i-envia"/></svg></i></div>
+</article>
+<article class="escena ap" id="e4">
+<h3 class="frase">Una reunión con su enlace</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>En el navegador</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>Crea una reunión de Meet y mándame el enlace por WhatsApp.</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>La creé en tu computador. El enlace ya está en tu WhatsApp.</div>
+<p class="cita paso"><svg class="i" aria-hidden="true"><use href="#i-camara"/></svg><span><b>Reunión de Meet</b> Enlace enviado a tu WhatsApp</span></p>
+<p class="tiempo paso"><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg>74 segundos en nuestra prueba</p>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Escribe o habla con Boro…</span><i><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i><i class="va"><svg class="i" aria-hidden="true"><use href="#i-envia"/></svg></i></div>
+</article>
+<article class="escena wa" id="e5">
+<h3 class="frase">Saber qué tengo pendiente</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>WhatsApp</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>¿Qué tengo pendiente?</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b><span class="renglon"><strong>1.</strong> Contrato de Marta, hoy a las 9:00 a. m.</span> <span class="renglon"><strong>2.</strong> Cotización de Cumbres, mañana.</span> <span class="renglon"><strong>3.</strong> Fotos del catálogo, el viernes.</span></div>
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>la 3 quedó, la 2 para el lunes</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Listo. Cerré la 3 y pasé la 2 para el lunes.</div>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Mensaje</span><i class="va"><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i></div>
+</article>
+<article class="escena ap" id="e6">
+<h3 class="frase">Entender un contrato</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>En el navegador</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b><span class="adjunto"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg>Contrato Cumbres.pdf</span> ¿Qué fechas de pago dice este contrato?</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Son dos pagos: la mitad al firmar y la otra mitad el 30 de enero, si ya entregaste las piezas aprobadas. Está en la página 4, cláusula sexta.</div>
+<figure class="archivo pagina paso"><img src="../assets/contrato.webp" srcset="../assets/contrato-chico.webp 330w, ../assets/contrato.webp 540w" sizes="(min-width:1000px) 420px, 330px" width="540" height="699" alt="Página 4 del contrato, con las líneas de los dos pagos resaltadas" loading="lazy"></figure>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Escribe o habla con Boro…</span><i><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i><i class="va"><svg class="i" aria-hidden="true"><use href="#i-envia"/></svg></i></div>
+</article>
+<article class="escena ap" id="e7">
+<h3 class="frase">Una página para mi negocio</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>En el navegador</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>Hazme una página para mi taller, con servicios y contacto.</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Te dejo la primera versión. Dime qué le cambiamos.</div>
+<figure class="archivo sitio paso"><span class="barrita" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/taller.webp" srcset="../assets/taller-chico.webp 340w, ../assets/taller.webp 900w" sizes="320px" width="900" height="675" alt="Página de un taller de madera: Muebles hechos a tu medida" loading="lazy"></figure>
+<p class="tiempo paso"><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg>menos de dos minutos en nuestra prueba</p>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Escribe o habla con Boro…</span><i><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i><i class="va"><svg class="i" aria-hidden="true"><use href="#i-envia"/></svg></i></div>
+</article>
+<article class="escena wa" id="e8">
+<h3 class="frase">Algo que no puede esperar</h3>
+<div class="tapa"><img src="../assets/luna-chica.webp" width="96" height="96" alt="" loading="lazy"><b>Boro</b><span>WhatsApp</span></div>
+<div class="hilo">
+<p class="g yo paso"><b class="quien">Tú<span class="sr">: </span></b>Crítico: se cayó la página de Cumbres.</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Lo marqué como crítico. Ya le avisé a Tomás y lo llamo hasta que alguien lo tome.</div>
+<p class="corte paso"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>Boro llama a Tomás</p>
+<p class="corte paso"><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Tomás contesta: «yo me encargo»</p>
+<div class="g de paso"><b class="quien">Boro<span class="sr">: </span></b>Ya lo tiene Tomás. No vuelvo a llamar por esto.</div>
+</div>
+<div class="redactar" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></i><span>Mensaje</span><i class="va"><svg class="i" aria-hidden="true"><use href="#i-micro"/></svg></i></div>
+</article>
+</div>
+<button type="button" class="boton hueco otra" hidden><span>Otra: <b>Un documento listo</b></span></button>
+</div>
+<p class="nota">Demostración con datos de ejemplo. Los tiempos salen de nuestras pruebas de noviembre y diciembre de 2026.</p>
+</div>
+</section>
+
+<section class="hace" id="hace" aria-labelledby="t-hace">
+<div class="abre">
+<img src="../assets/escena-03.webp" srcset="../assets/escena-03-chica.webp 720w, ../assets/escena-03.webp 1122w" sizes="(min-width:1000px) 940px, (min-width:700px) 720px, 100vw" width="1122" height="1402" alt="Boro sostiene en el aire un documento, una página y una idea" loading="lazy" class="plano">
+<div class="rotulo"><h2 id="t-hace">Todo lo que Boro hace por ti</h2><p>Todo se lo pides al mismo Boro, hablando o escribiendo.</p></div>
+</div>
+
+<article class="cap dia">
+<h3>Te recuerda por WhatsApp</h3>
+<svg class="arco" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M24 80Q474-60 924 80T1200 200"/></svg>
+<ul>
+<li><svg class="i" aria-hidden="true"><use href="#i-campana"/></svg><span>Se lo dices con un mensaje o una nota de voz y te escribe <b>a la hora que le digas.</b></span></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-sol"/></svg><span><b>En la mañana</b> te dice qué se vence hoy o mañana. Si nada se vence, no te molesta.</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-noche"/></svg><span><b>En la noche</b> te pregunta en qué quedó cada cosa.</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg><span>Cierras o mueves un pendiente <b>con una frase:</b> «la 3 quedó», «la 2 para el lunes».</span></li>
+</ul>
+</article>
+
+<article class="cap papeles">
+<h3>Prepara tus documentos</h3>
+<div class="mesa">
+<img src="../assets/informe.webp" width="540" height="699" alt="Informe en Word" loading="lazy" class="p1"><img src="../assets/propuesta.webp" width="540" height="699" alt="Propuesta en PDF" loading="lazy" class="p2"><img src="../assets/cotizacion.webp" width="860" height="502" alt="Cotización en Excel con el total calculado" loading="lazy" class="p3">
+</div>
+<ul>
+<li>Informes, cartas y propuestas en <b>Word y PDF.</b></li>
+<li>Cotizaciones y cuadros en <b>Excel, con las cuentas hechas.</b></li>
+<li>Te deja el archivo <b>listo para revisar.</b></li>
+</ul>
+</article>
+
+<article class="cap noche">
+<img src="../assets/escena-02.webp" srcset="../assets/escena-02-chica.webp 720w, ../assets/escena-02.webp 1122w" sizes="(min-width:1000px) 940px, (min-width:700px) 720px, 110vw" width="1122" height="1402" alt="Boro trabaja en un portátil, de noche, con la ciudad detrás" loading="lazy" class="plano">
+<div class="dentro">
+<h3>Trabaja en tu computador</h3>
+<ul>
+<li>Se lo pides <b>desde el celular</b> y lo hace en tu PC encendido.</li>
+<li>Abre programas, <b>encuentra archivos</b> y te los manda.</li>
+<li><b>Crea la reunión</b> y te pasa el enlace.</li>
+<li>Te manda <b>una captura</b> para que veas cómo va.</li>
+</ul>
+</div>
+</article>
+
+<article class="cap lee">
+<h3>Lee y te explica</h3>
+<div class="hoja"><img src="../assets/contrato-cerca.webp" srcset="../assets/contrato-cerca-chico.webp 840w, ../assets/contrato-cerca.webp 1390w" sizes="(min-width:1000px) 760px, 480px" width="1390" height="640" alt="Cláusula de un contrato con las fechas de pago resaltadas" loading="lazy"></div>
+<ul>
+<li><b>Contratos, facturas, tablas, presentaciones y fotos.</b></li>
+<li>Le preguntas lo que necesitas saber y <b>te dice dónde está.</b></li>
+<li>Busca en internet y te muestra <b>de dónde sacó cada dato.</b></li>
+</ul>
+</article>
+
+<article class="cap crea">
+<h3>Crea contigo</h3>
+<div class="muestra">
+<div class="navega"><span class="barrita" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/taller.webp" width="900" height="675" alt="Primera versión de la página de un taller de madera" loading="lazy"></div>
+<img src="../assets/cartel.webp" width="640" height="640" alt="Imagen para una publicación: Sábado de café" loading="lazy" class="cartel">
+</div>
+<ul>
+<li><b>Imágenes para tus publicaciones,</b> y las corrige cuando se lo pides.</li>
+<li>La primera versión de <b>tu página web,</b> para verla y cambiarla hablando.</li>
+<li><b>Textos</b> para anuncios, correos y redes.</li>
+</ul>
+</article>
+
+<article class="cap memoria">
+<h3>Se acuerda de tu negocio</h3>
+<ul>
+<li><b>Clientes, precios, proyectos y acuerdos</b> que le vas contando.</li>
+<li class="frasota">Le preguntas <b>«¿en qué quedamos?»</b> y te contesta.</li>
+<li>No tienes que <b>repetirle la historia</b> cada vez.</li>
+</ul>
+</article>
+
+<article class="cap voz">
+<h3>Conversa contigo</h3>
+<svg class="onda" viewBox="0 0 2072 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M10 96V104"/><path d="M19 60V140"/><path d="M28 15V185"/><path d="M37 15V185"/><path d="M46 33V167"/><path d="M55 60V140"/><path d="M64 60V140"/><path d="M73 87V113"/><path d="M82 87V113"/><path d="M91 96V104"/><path d="M100 96V104"/><path d="M109 87V113"/><path d="M118 78V122"/><path d="M127 33V167"/><path d="M136 15V185"/><path d="M145 42V158"/><path d="M154 69V131"/><path d="M163 60V140"/><path d="M172 15V185"/><path d="M181 24V176"/><path d="M190 60V140"/><path d="M199 60V140"/><path d="M208 78V122"/><path d="M217 87V113"/><path d="M226 96V104"/><path d="M235 96V104"/><path d="M244 96V104"/><path d="M253 96V104"/><path d="M262 96V104"/><path d="M271 96V104"/><path d="M280 60V140"/><path d="M289 24V176"/><path d="M298 33V167"/><path d="M307 78V122"/><path d="M316 78V122"/><path d="M325 69V131"/><path d="M334 78V122"/><path d="M343 87V113"/><path d="M352 96V104"/><path d="M361 24V176"/><path d="M370 24V176"/><path d="M379 42V158"/><path d="M388 87V113"/><path d="M397 33V167"/><path d="M406 33V167"/><path d="M415 51V149"/><path d="M424 33V167"/><path d="M433 42V158"/><path d="M442 51V149"/><path d="M451 87V113"/><path d="M460 42V158"/><path d="M469 51V149"/><path d="M478 51V149"/><path d="M487 69V131"/><path d="M496 87V113"/><path d="M505 60V140"/><path d="M514 33V167"/><path d="M523 42V158"/><path d="M532 69V131"/><path d="M541 87V113"/><path d="M550 15V185"/><path d="M559 15V185"/><path d="M568 69V131"/><path d="M577 87V113"/><path d="M586 51V149"/><path d="M595 51V149"/><path d="M604 87V113"/><path d="M613 42V158"/><path d="M622 60V140"/><path d="M631 87V113"/><path d="M640 60V140"/><path d="M649 24V176"/><path d="M658 51V149"/><path d="M667 69V131"/><path d="M676 87V113"/><path d="M685 87V113"/><path d="M694 96V104"/><path d="M703 96V104"/><path d="M712 96V104"/><path d="M721 96V104"/><path d="M730 96V104"/><path d="M739 96V104"/><path d="M748 96V104"/><path d="M757 87V113"/><path d="M766 15V185"/><path d="M775 24V176"/><path d="M784 24V176"/><path d="M793 60V140"/><path d="M802 69V131"/><path d="M811 15V185"/><path d="M820 15V185"/><path d="M829 42V158"/><path d="M838 15V185"/><path d="M847 15V185"/><path d="M856 24V176"/><path d="M865 51V149"/><path d="M874 24V176"/><path d="M883 78V122"/><path d="M892 87V113"/><path d="M901 24V176"/><path d="M910 42V158"/><path d="M919 69V131"/><path d="M928 24V176"/><path d="M937 33V167"/><path d="M946 42V158"/><path d="M955 60V140"/><path d="M964 78V122"/><path d="M973 87V113"/><path d="M982 96V104"/><path d="M991 96V104"/><path d="M1000 78V122"/><path d="M1009 15V185"/><path d="M1018 33V167"/><path d="M1027 69V131"/><path d="M1036 24V176"/><path d="M1045 42V158"/><path d="M1054 51V149"/><path d="M1063 60V140"/><path d="M1072 87V113"/><path d="M1081 87V113"/><path d="M1090 51V149"/><path d="M1099 24V176"/><path d="M1108 24V176"/><path d="M1117 42V158"/><path d="M1126 69V131"/><path d="M1135 87V113"/><path d="M1144 96V104"/><path d="M1153 96V104"/><path d="M1162 96V104"/><path d="M1171 96V104"/><path d="M1180 42V158"/><path d="M1189 33V167"/><path d="M1198 51V149"/><path d="M1207 78V122"/><path d="M1216 60V140"/><path d="M1225 24V176"/><path d="M1234 60V140"/><path d="M1243 60V140"/><path d="M1252 69V131"/><path d="M1261 42V158"/><path d="M1270 24V176"/><path d="M1279 24V176"/><path d="M1288 51V149"/><path d="M1297 51V149"/><path d="M1306 51V149"/><path d="M1315 33V167"/><path d="M1324 78V122"/><path d="M1333 87V113"/><path d="M1342 87V113"/><path d="M1351 33V167"/><path d="M1360 42V158"/><path d="M1369 60V140"/><path d="M1378 87V113"/><path d="M1387 96V104"/><path d="M1396 96V104"/><path d="M1405 96V104"/><path d="M1414 96V104"/><path d="M1423 96V104"/><path d="M1432 96V104"/><path d="M1441 96V104"/><path d="M1450 96V104"/><path d="M1459 87V113"/><path d="M1468 15V185"/><path d="M1477 15V185"/><path d="M1486 33V167"/><path d="M1495 78V122"/><path d="M1504 24V176"/><path d="M1513 33V167"/><path d="M1522 42V158"/><path d="M1531 42V158"/><path d="M1540 87V113"/><path d="M1549 87V113"/><path d="M1558 33V167"/><path d="M1567 33V167"/><path d="M1576 42V158"/><path d="M1585 33V167"/><path d="M1594 69V131"/><path d="M1603 87V113"/><path d="M1612 42V158"/><path d="M1621 78V122"/><path d="M1630 78V122"/><path d="M1639 60V140"/><path d="M1648 51V149"/><path d="M1657 87V113"/><path d="M1666 69V131"/><path d="M1675 24V176"/><path d="M1684 42V158"/><path d="M1693 78V122"/><path d="M1702 87V113"/><path d="M1711 51V149"/><path d="M1720 51V149"/><path d="M1729 33V167"/><path d="M1738 15V185"/><path d="M1747 51V149"/><path d="M1756 42V158"/><path d="M1765 60V140"/><path d="M1774 78V122"/><path d="M1783 69V131"/><path d="M1792 33V167"/><path d="M1801 60V140"/><path d="M1810 51V149"/><path d="M1819 15V185"/><path d="M1828 42V158"/><path d="M1837 42V158"/><path d="M1846 60V140"/><path d="M1855 87V113"/><path d="M1864 96V104"/><path d="M1873 96V104"/><path d="M1882 15V185"/><path d="M1891 42V158"/><path d="M1900 78V122"/><path d="M1909 78V122"/><path d="M1918 51V149"/><path d="M1927 51V149"/><path d="M1936 87V113"/><path d="M1945 96V104"/><path d="M1954 33V167"/><path d="M1963 42V158"/><path d="M1972 78V122"/><path d="M1981 78V122"/><path d="M1990 87V113"/><path d="M1999 78V122"/><path d="M2008 87V113"/><path d="M2017 87V113"/><path d="M2026 96V104"/><path d="M2035 96V104"/><path d="M2044 96V104"/><path d="M2053 96V104"/></svg>
+<ul>
+<li><b>Por voz o por texto,</b> en el celular y en el computador.</li>
+<li><b>Te llama,</b> repasan los pendientes hablando y al colgar te deja el resumen escrito.</li>
+<li><b>Lo interrumpes</b> y lo corriges a mitad de camino.</li>
+<li>Habla <b>español, inglés y francés.</b></li>
+</ul>
+</article>
+</section>
+
+<section class="equipo" id="equipo" aria-labelledby="t-equipo">
+<div class="rotulo"><h2 id="t-equipo">Con tu equipo, nadie tiene que perseguir a nadie</h2><p>Cada persona le habla a Boro por WhatsApp y sólo ve lo suyo. Él le recuerda a tiempo y le pregunta en qué quedó. Si algo es crítico, llama hasta que alguien diga «yo me encargo».</p></div>
+<div class="reparto"><p>Ejemplo: la campaña de Cumbres, de lunes a jueves</p><p class="quienes"><span class="caras" aria-hidden="true"><i class="l">L</i><i class="t">T</i><i class="d">D</i></span><span>Laura dirige, Tomás hace los textos y Daniela, las fotos.</span></p></div>
+<ol class="semana">
+<li class="lun"><h3>Lunes</h3>
+<div><h4>Laura se lo cuenta a Boro</h4><p class="m l"><b>Laura</b>El jueves a las 4 sale la campaña de Cumbres. El miércoles tengo el visto bueno del cliente.</p><p class="m b"><b>Boro</b>Anotado: visto bueno de Cumbres, para el miércoles.</p></div>
+<div><h4>Los demás se lo dicen en una llamada</h4><p class="m t"><b>Tomás</b>Los textos, para el martes.</p><p class="m d"><b>Daniela</b>Las fotos, para el miércoles.</p></div></li>
+<li class="mar"><h3>Martes</h3>
+<div><h4>Resuelve la duda</h4><p class="m l"><b>Laura, en una llamada</b>¿Las fotos iban verticales?</p><p class="m b"><b>Boro lo busca en las notas</b>Sí, lo pidió el cliente el lunes.</p></div>
+<div><p class="hora">8:30 p. m.</p><h4>Pregunta si quedó</h4><p class="m b"><b>Boro a Tomás</b>¿Quedaron los textos de Cumbres?</p><p class="m t"><b>Tomás</b>ya quedó</p></div></li>
+<li class="mie"><h3>Miércoles, <span>7:30 a. m.</span></h3>
+<div><h4>Avisa a tiempo</h4><p class="m b"><b>Boro a Daniela</b>Hoy se vencen las fotos.</p><p class="m b"><b>Boro a Laura</b>Hoy se vence el visto bueno del cliente.</p></div></li>
+<li class="jue"><h3>Jueves, <span>4:00 p. m.</span></h3>
+<div><h4>La campaña sale a la hora prometida.</h4></div></li>
+</ol>
+<div class="acciones"><a class="boton" href="https://api.whatsapp.com/send?phone=573237451221&amp;text=Hola%2C%20%C3%81ngel.%20Vi%20la%20p%C3%A1gina%20de%20Boro%20en%20TikTok.%20Quiero%20a%20Boro%20en%20mi%20equipo.">Quiero a Boro en mi equipo</a><a class="enlace" href="/zosa/boro/">Mira cómo entra a un equipo</a></div>
+</section>
+
+<section class="decides" id="decides" aria-labelledby="t-decides">
+<div class="sombra" aria-hidden="true"><img src="../assets/boro.webp" width="800" height="1200" alt="" loading="lazy"></div>
+<div class="reglas">
+<h2 id="t-decides">Boro trabaja y tú decides</h2>
+<ul>
+<li><h3>Tú escoges qué ve.</h3><p>Sólo los archivos y los computadores que conectas.</p></li>
+<li><h3>Nada por su cuenta.</h3><p>Su regla es no mandar, publicar ni borrar nada que no le hayas pedido.</p></li>
+<li><h3>Tus grupos siguen siendo privados.</h3><p>A tus grupos de WhatsApp no entra. Sabe lo que tú le cuentas o le reenvías.</p></li>
+<li><h3>Lo paras con una palabra.</h3><p>«Detente» en el computador, «pausa» en WhatsApp.</p></li>
+<li><h3>Lo que sabe es tuyo.</h3><p>Puedes verlo, corregirlo y descargarlo.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="empieza" id="empieza" aria-labelledby="t-empieza">
+<h2 id="t-empieza">Empezar es fácil</h2>
+<ol class="pasos">
+<li><h3>Nos escribes.</h3><p>Cuéntanos qué se te olvida o qué te quita tiempo. Te contesta una persona.</p></li>
+<li><h3>Lo dejamos listo contigo.</h3><p>Te ayudamos a crear tu cuenta y a conectar tu computador.</p></li>
+<li><h3>Le pides la primera cosa.</h3><p>Empezamos con una tarea tuya de verdad.</p></li>
+</ol>
+<div class="formas">
+<article class="forma uno"><div><h3>Boro para ti</h3><p class="para">Para quien lleva muchas cosas al tiempo.</p><p class="precio" hidden></p>
+<ul><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Le hablas o le escribes desde el celular y el computador</li><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Documentos, imágenes y la primera versión de tu página</li><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Trabaja en tu PC con Windows 11</li><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Se acuerda de tu negocio</li></ul>
+<a class="boton" href="https://api.whatsapp.com/send?phone=573237451221&amp;text=Hola%2C%20%C3%81ngel.%20Vi%20la%20p%C3%A1gina%20de%20Boro%20en%20TikTok.%20Quiero%20mi%20Boro.">Quiero mi Boro</a></div></article>
+<article class="forma varios"><div><h3>Boro para tu equipo</h3><p class="para">Buscamos los primeros equipos.</p><p class="precio" hidden></p>
+<ul><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Todo lo de «Boro para ti»</li><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Cada persona con su lista y sus avisos</li><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Cada una ve sólo lo suyo</li><li><svg class="i" aria-hidden="true"><use href="#i-listo"/></svg>Llamadas cuando algo es crítico</li></ul>
+<a class="boton hueco" href="https://api.whatsapp.com/send?phone=573237451221&amp;text=Hola%2C%20%C3%81ngel.%20Vi%20la%20p%C3%A1gina%20de%20Boro%20en%20TikTok.%20Quiero%20a%20Boro%20en%20mi%20equipo.">Quiero a Boro en mi equipo</a></div></article>
+</div>
+</section>
+
+<section class="detras" id="detras" aria-labelledby="t-detras">
+<figure><img src="../assets/angel.webp" width="560" height="839" alt="Ángel Garzón, de traje negro y gafas" loading="lazy"><figcaption>Ángel Garzón, creador de Boro</figcaption></figure>
+<div><h2 id="t-detras">Detrás de Boro hay personas</h2>
+<p>Ángel Garzón creó a Boro en Popayán, Colombia. En ZOSA lo usamos primero nosotros: nos recuerda lo que prometimos y nos pregunta en qué quedó.</p>
+<a class="enlace" href="/zosa/">Conoce a ZOSA</a></div>
+</section>
+
+<section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
+<h2 id="t-preguntas">Lo que preguntan de Boro</h2>
+<div class="lista">
+<details open><summary>¿Qué es Boro?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Un asistente con inteligencia artificial. Le pides las cosas hablando o escribiendo, y él las recuerda, las hace o te avisa.</p></details>
+<details><summary>¿Tengo que saber de tecnología?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>No. Le hablas como a una persona y te ayudamos a dejarlo listo.</p></details>
+<details><summary>¿Qué lo hace distinto?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Que te busca él a ti. Te escribe cuando algo se vence, te pregunta en qué quedó y trabaja en tu propio computador, con tus archivos.</p></details>
+<details><summary>¿Dónde lo uso?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>En WhatsApp te recuerda, te pregunta y te llama. Los documentos, las imágenes y los archivos se los pides en el navegador del celular o del computador. Para que trabaje en tu PC, el PC debe tener Windows 11, estar encendido y con internet.</p></details>
+<details><summary>¿Qué inteligencia artificial usa?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Funciona con Claude, ChatGPT o DeepSeek, según lo que vayas a hacer. Antes de empezar te decimos cuál te conviene y cuánto cuesta.</p></details>
+<details><summary>¿Le puede escribir a mi equipo?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí, por WhatsApp. Cada persona anota lo suyo con Boro, y él le recuerda y le pregunta sólo a ella. Lo montamos contigo.</p></details>
+<details><summary>¿Qué pasa con mi información?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Tú escoges qué le compartes y puedes pedir que la olvide. Lee la <a href="../datos/#tiktok">política de datos</a>.</p></details>
+<details><summary>¿Se puede equivocar?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí, como cualquiera. Por eso te muestra lo que hizo y pregunta cuando algo no está claro.</p></details>
+<details><summary>¿Cuánto cuesta?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Depende de si es para ti o para tu equipo. Escríbenos y te damos el valor completo antes de empezar.</p></details>
+<details><summary>¿Y si necesito algo que no está aquí?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>En ZOSA construimos páginas, aplicaciones y automatizaciones a la medida. <a href="/zosa/#a-la-medida">Cuéntanos la idea</a>.</p></details>
+</div>
+</section>
+
+<section class="cierre" id="cierre" aria-labelledby="t-cierre">
+<div class="cuadroFinal">
+<picture><source media="(min-width:700px)" srcset="../assets/escena-01-ancha.webp" width="1800" height="1100"><img src="../assets/escena-01.webp" srcset="../assets/escena-01-chica.webp 720w, ../assets/escena-01.webp 1122w" sizes="100vw" width="1122" height="1402" alt="Boro de pie frente al planeta, mientras amanece" loading="lazy"></picture>
+<span class="sol" aria-hidden="true"></span>
+</div>
+<div class="final">
+<p class="gusto">Mucho gusto. Soy Boro.</p>
+<h2 id="t-cierre">Las grandes ideas merecen construirse</h2>
+</div>
+<div class="contacto">
+<p class="baja">Cuéntame la primera.</p>
+<div class="acciones"><a class="boton" href="https://api.whatsapp.com/send?phone=573237451221&amp;text=Hola%2C%20%C3%81ngel.%20Vi%20la%20p%C3%A1gina%20de%20Boro%20en%20TikTok.%20Quiero%20mi%20Boro.">Quiero mi Boro</a><a class="enlace" href="https://cal.com/angel-garzon-sarzosa-faectq/diagnostico-con-angel?utm_source=tiktok">Prefiero una videollamada</a></div>
+<p class="nota">Contesta Ángel Garzón, de ZOSA: <b>+57 323 745 1221</b>. Usa tus datos para responderte u ofrecerte Boro. <a href="../datos/#tiktok">Tus datos y derechos</a></p>
+</div>
+</section>
 </main>
+<footer class="pie"><p>Boro, de ZOSA&nbsp;· Popayán, Colombia&nbsp;· <a href="../datos/#tiktok">Tus datos y derechos</a>&nbsp;· Voz y personaje hechos con IA&nbsp;· ©&nbsp;2026</p></footer>
+<div role="status"><div class="ayuda" hidden><p>¿WhatsApp no se abre? Escríbenos al <b>+57&nbsp;323&nbsp;745&nbsp;1221</b><span>, o toca los tres puntos de arriba y abre esta página en tu navegador</span>.</p><button type="button" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></div></div>
 </body>
 </html>

@@ -31,4 +31,4 @@ For professional opportunities: [LinkedIn](https://www.linkedin.com/in/angel-gar
 
 ## Boro
 
-[Boro](https://angelszs.site/boro/) lives in `boro/`. Its `instagram/`, `tiktok/` and `youtube/` pages are generated copies: edit `boro/index.html` and run `python boro/_copias.py`. The previous `/boroaios/` and `/jarvis3d/` URLs redirect there; their media stay because `/jarvis/` and existing shared links still use them.
+[Boro](https://angelszs.site/boro/) lives in `boro/`. Its `instagram/`, `tiktok/`, `youtube/` and `facebook/` pages are generated copies: edit `boro/index.html` and run `python boro/_copias.py`. The previous `/boroaios/` and `/jarvis3d/` URLs redirect there; their media stay because `/jarvis/` and existing shared links still use them.
