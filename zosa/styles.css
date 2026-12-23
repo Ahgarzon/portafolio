@@ -93,9 +93,10 @@ a:hover{color:var(--azul-hondo)}
 .oscuro .estado{border-color:var(--cielo);color:#fff}
 .aparte{font-size:16px}
 /* Dónde atiende ZosaSell */
-.canales{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.canales{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:16px}
 @media (max-width:479px){.canales{display:grid;grid-template-columns:1fr 1fr}}
-.canales li{padding:8px 14px;border:1px solid #c9d7e8;border-radius:8px;background:#fff;color:var(--tinta);font-size:16px;font-weight:600;line-height:1.3}
+.canales li{position:relative;padding-left:20px;color:var(--tinta);font-size:16px;font-weight:600;line-height:1.65}
+.canales li::before{content:"";position:absolute;left:1px;top:.78em;width:9px;height:2px;background:var(--azul)}
 .credito{display:block;margin-top:8px;color:var(--gris);font-size:14px;line-height:1.4}
 @media (min-width:700px){.entrada{font-size:20px;line-height:1.55}}
 
@@ -122,6 +123,8 @@ a:hover{color:var(--azul-hondo)}
 .simbolo{flex:none;width:38px;height:38px;overflow:hidden;border-radius:9px;background:#050d1a}
 .simbolo img{mix-blend-mode:lighten}
 .cabecera .boton{min-height:44px;padding:6px 16px;font-size:16px}
+.cabecera .encendido{border-color:transparent;background:var(--azul);color:#fff}
+.cabecera .encendido:hover{background:var(--azul-hondo);color:#fff}
 .cabecera-agenda,.menu{display:none}
 .menu-celular summary{display:flex;align-items:center;min-height:44px;padding:0 0 0 12px;color:var(--tinta);font-size:16px;font-weight:600;cursor:pointer;list-style:none}
 .menu-celular summary::-webkit-details-marker{display:none}
@@ -134,14 +137,16 @@ a:hover{color:var(--azul-hondo)}
   .menu{display:flex;gap:2px;margin-right:10px}
   .menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--texto);font-size:16px;font-weight:500;text-decoration:none}
   .menu a:hover,.menu a[aria-current]{color:var(--azul)}
+  .menu .si-cabe{display:none}
 }
+@media (min-width:880px){.menu .si-cabe{display:flex}}
 @media (min-width:1100px){
   .cabecera-caja{gap:10px;height:72px}
   .menu{gap:6px;margin-right:18px}
   .menu a{padding:0 13px}
   .cabecera .boton{padding-inline:18px}
-  .cabecera-agenda{display:inline-flex}
 }
+@media (min-width:1240px){.cabecera-agenda{display:inline-flex}}
 
 
 /* Portada: la pregunta, cinco frases y el sistema que responde a cada una ===
@@ -149,13 +154,13 @@ a:hover{color:var(--azul-hondo)}
    --fila es el alto de cada frase, y también el de la franja que la marca. */
 
 .portada{background:linear-gradient(180deg,var(--niebla) 0,var(--niebla) 68%,#fff 100%)}
-.titular{padding-top:36px}
+.titular{padding-top:28px}
 .titular h1{font-size:clamp(35px,10.7vw,46px);line-height:1.05;letter-spacing:-.036em}
 .titular-lado p{margin-top:16px;font-size:18px;line-height:1.55}
-.titular .acciones{gap:12px;margin-top:22px}
+.titular .acciones{gap:10px;margin-top:20px}
 @media (max-width:479px){.titular .boton{flex:1 1 100%}}
 
-.escenario{--i:0;--fila:54px;width:calc(100% - 2*var(--margen));max-width:calc(var(--tope) - 2*var(--margen));margin:28px auto 0;overflow:hidden;border:1px solid var(--linea);border-radius:20px;background:#fff;box-shadow:var(--sombra)}
+.escenario{--i:0;--fila:54px;width:calc(100% - 2*var(--margen));max-width:calc(var(--tope) - 2*var(--margen));margin:22px auto 0;overflow:hidden;border:1px solid var(--linea);border-radius:20px;background:#fff;box-shadow:var(--sombra)}
 .pista{text-wrap:balance;padding:16px 22px 14px;border-bottom:1px solid var(--linea);color:var(--gris);font-size:15px;font-weight:500;line-height:1.35}
 .dichos{position:relative}
 .dichos a{position:relative;z-index:1;display:flex;align-items:center;height:var(--fila);padding:0 16px 0 22px;color:var(--texto);font-size:16px;font-weight:500;line-height:1.25;text-decoration:none;text-wrap:balance;transition:color .25s}
@@ -323,6 +328,16 @@ a:hover{color:var(--azul-hondo)}
   .empresas{padding-top:72px}
   .empresas ul{grid-template-columns:repeat(6,1fr);margin-top:24px}
 }
+/* En ZosaSell y Boro va corta: cinco empresas, en tres columnas en celular. */
+.empresas-breve{padding-top:36px}
+.empresas-breve ul{grid-template-columns:repeat(3,1fr);gap:20px 14px}
+.empresas-breve .enlace{margin-top:14px}
+@media (max-width:699px){
+  .empresas-breve .logo{height:54px;margin-bottom:6px}
+  .empresas-breve .logo img{height:auto;max-height:46px}
+  .empresas-breve li b{font-size:15px;line-height:1.3}
+}
+@media (min-width:700px){.empresas-breve ul{grid-template-columns:repeat(5,1fr)}}
 
 
 /* Qué hacemos: las tres formas de trabajar con ZOSA ======================= */
@@ -637,6 +652,7 @@ details[open]>.dice::after{background-size:100% 2px,0 0}
 .preguntas details[open] summary::after{background-size:100% 2px,0 0}
 .preguntas summary:hover{color:var(--azul)}
 .preguntas details p{max-width:42em;padding:0 34px 24px 0}
+.preguntas details a{padding-block:12px;font-weight:600}
 @media (min-width:700px){.preguntas summary{min-height:74px;font-size:20px}}
 @media (min-width:1100px){
   .preguntas-caja{display:grid;grid-template-columns:4fr 8fr;gap:64px}
@@ -679,6 +695,7 @@ details[open]>.dice::after{background-size:100% 2px,0 0}
 .pie nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .pie nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}
 .pie nav a:hover{text-decoration:underline}
+.pie-fin a{padding-block:12px;color:#fff;text-decoration-color:rgba(255,255,255,.4)}
 .pie-fin{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
 @media (min-width:700px){
   .pie{padding-block:64px 34px}
@@ -690,13 +707,14 @@ details[open]>.dice::after{background-size:100% 2px,0 0}
 
 /* Páginas de producto: /zosasell/ y /boro/ ================================ */
 
-.p-portada{padding-block:40px 60px;background:linear-gradient(180deg,var(--niebla) 0,var(--niebla) 70%,#fff 100%)}
-.p-portada h1{margin-top:22px;font-size:clamp(35px,10.2vw,44px);line-height:1.06;letter-spacing:-.034em}
-.p-portada .entrada{margin-top:18px}
-.p-portada .acciones{gap:12px 24px;margin-top:26px}
-@media (max-width:479px){.p-portada .boton{flex:1 1 100%}}
-.p-escena{margin-top:40px}
-.fondo-noche{padding-block:44px 68px;background:radial-gradient(90% 120% at 100% 0,#1a477f 0,rgba(26,71,127,0) 58%),var(--marino)}
+.p-portada{padding-block:28px 60px;background:linear-gradient(180deg,var(--niebla) 0,var(--niebla) 70%,#fff 100%)}
+.p-portada h1{margin-top:16px;font-size:clamp(35px,10.2vw,44px);line-height:1.06;letter-spacing:-.034em}
+.p-portada .entrada{margin-top:14px}
+.p-portada .acciones{gap:12px 24px;margin-top:22px}
+/* En celular, un solo botón: así alcanza a verse el sistema trabajando sin bajar. */
+@media (max-width:479px){.p-portada .boton{flex:1 1 100%}.p-portada .enlace{display:none}}
+.p-escena{margin-top:28px}
+.fondo-noche{padding-block:32px 68px;background:radial-gradient(90% 120% at 100% 0,#1a477f 0,rgba(26,71,127,0) 58%),var(--marino)}
 .fondo-noche h1{color:#fff}
 .capturas{overflow:hidden;border:1px solid var(--linea);border-radius:20px;background:#fff;box-shadow:var(--sombra)}
 .capturas img{width:100%;aspect-ratio:780/1060;object-fit:cover;object-position:0 0}
@@ -706,7 +724,9 @@ details[open]>.dice::after{background-size:100% 2px,0 0}
 @media (min-width:700px){
   .p-portada{padding-block:60px 84px}
   .p-portada-caja{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
-  .p-portada h1{font-size:46px}
+  .p-portada h1{margin-top:22px;font-size:46px}
+  .p-portada .entrada{margin-top:18px}
+  .p-portada .acciones{margin-top:26px}
   .p-escena{margin:0}
 }
 @media (min-width:1100px){
@@ -720,6 +740,8 @@ details[open]>.dice::after{background-size:100% 2px,0 0}
 
 .p-parte{padding-top:var(--aire)}
 .p-parte>.ancho>.entrada{max-width:40em;margin-top:16px}
+.p-parte>.ancho>.acciones,.empezar .acciones{margin-top:36px}
+.bajo-boton{max-width:27em;margin-top:14px;font-size:16px;line-height:1.5}
 .recorrido{display:grid;gap:26px;margin-top:34px}
 .recorrido li{padding-top:20px;border-top:1px solid var(--linea)}
 .recorrido p{margin-top:8px}

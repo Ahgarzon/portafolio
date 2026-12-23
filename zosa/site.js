@@ -4,19 +4,41 @@
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
   function todos(sel, base) { return Array.prototype.slice.call((base || document).querySelectorAll(sel)); }
 
-  // Pauta: a quien llega por un anuncio, el mensaje de WhatsApp le dice al final de cuál.
+  // Pauta: a quien llega por un anuncio, el mensaje de WhatsApp le dice de dónde viene. La cita también.
   // El enlace del anuncio va así: /zosa/zosasell/?utm_source=instagram&utm_campaign=tiendas
-  // No guarda datos de la persona ni manda nada a otro sitio.
-  var anuncio = '';
+  // La persona lee esa etiqueta en su propio mensaje: que sea corta y se entienda.
+  var REDES = { ig: 'Instagram', instagram: 'Instagram', fb: 'Facebook', facebook: 'Facebook', tiktok: 'TikTok', google: 'Google' };
+  var DATOS = ['utm_source', 'utm_campaign', 'utm_content'], viene = [];
+  var limpio = function (v) {
+    if (!v || v.indexOf('{') > -1) return ''; // un comodín que la red no cambió
+    return v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30).replace(/^-|-$/g, '');
+  };
   try {
     var q = new URLSearchParams(location.search);
-    anuncio = ['utm_source', 'utm_campaign', 'utm_content'].map(function (k) {
-      return (q.get(k) || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
-    }).filter(Boolean).join(' / ');
-    if (anuncio) sessionStorage.setItem('zosa-anuncio', anuncio);
-    else anuncio = sessionStorage.getItem('zosa-anuncio') || '';
-  } catch (e) { /* sin memoria del navegador, el mensaje sale igual, sin el anuncio */ }
-  if (anuncio) todos('a[href^="https://wa.me/"]').forEach(function (a) { a.href += encodeURIComponent('\n\n(Los vi en: ' + anuncio + ')'); });
+    viene = DATOS.map(function (k) { return limpio(q.get(k)); });
+    if (viene.join('')) sessionStorage.setItem('zosa-viene', viene.join('|'));
+    else viene = (sessionStorage.getItem('zosa-viene') || '').split('|');
+  } catch (e) { /* sin memoria del navegador, sirve sólo en esta página */ }
+  // Si el enlace llegó sin etiqueta, al menos se sabe desde qué app lo abrieron.
+  if (!viene.join('')) viene = [/Instagram/.test(navigator.userAgent) ? 'instagram' : /FBA[NV]/.test(navigator.userAgent) ? 'facebook' : ''];
+  if (viene.join('')) {
+    var cual = viene.slice(1).filter(Boolean).join(' ');
+    var vi = 'los vi en ' + (REDES[viene[0]] || viene[0] || 'un anuncio') + (cual ? ' (' + cual + ')' : '') + '. ';
+    // Va después del saludo y no al final: varios mensajes terminan en blanco para que la persona escriba.
+    todos('a[href^="https://wa.me/"]').forEach(function (a) {
+      var p = a.href.split('?text=');
+      a.href = p[0] + '?text=' + encodeURIComponent(decodeURIComponent(p[1]).replace(/^Hola ZOSA, (.)/, function (x, letra) { return 'Hola ZOSA, ' + vi + letra.toUpperCase(); }));
+    });
+    // La agenda guarda la etiqueta en la cita. Sólo la ve quien la recibe.
+    var etiqueta = DATOS.map(function (k, i) { return viene[i] ? k + '=' + viene[i] : ''; }).filter(Boolean).join('&');
+    todos('a[href^="https://cal.com/"]').forEach(function (a) { a.href += '?' + etiqueta; });
+  }
+
+  // El botón de la cabecera se enciende cuando el botón principal ya no se ve.
+  var arriba = document.querySelector('.titular .boton, .p-portada .boton'), fijo = document.querySelector('.cabecera-wa');
+  if (arriba && fijo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (v) { fijo.classList.toggle('encendido', !v[0].isIntersecting); }, { rootMargin: '-64px 0px 0px' }).observe(arriba);
+  }
 
   // Menú del celular: se cierra al elegir una parte o con Escape.
   todos('.menu-celular').forEach(function (menu) {
@@ -58,8 +80,14 @@
       if (destino < 0 && i !== activa) encender(i);
     }, { passive: true });
     window.addEventListener('resize', function () { if (!ancha.matches) tira.scrollLeft = tira.clientWidth * activa; });
-    // Un enlace directo, como /zosa/#telefono, abre esa frase.
-    escenas.forEach(function (e, i) { if ('#' + e.id === location.hash) ir(i, false); });
+    // El enlace de un anuncio abre su frase: /zosa/?escena=telefono. En celular sube la lista, para que se vea cuál es;
+    // en computador todo cabe junto al titular. También sirve /zosa/#telefono, que baja hasta el sistema.
+    var pedida = ''; try { pedida = new URLSearchParams(location.search).get('escena') || ''; } catch (e) { /* abre la primera */ }
+    escenas.forEach(function (e, i) {
+      if ('#' + e.id !== location.hash && e.id !== pedida) return;
+      ir(i, false);
+      if (e.id === pedida && !ancha.matches) escenario.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
   }
 
   // La llamada: el texto sigue al audio.
