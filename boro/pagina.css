@@ -358,4 +358,4 @@ html:not(.js) .escena+.escena{margin-top:28px}
 @media (min-width:700px) and (max-width:999px) and (max-height:800px){.portada{--alto:310px}.avisos li:nth-child(3){display:none}}
 @media (max-width:349px){.portada .acciones{gap:8px}.portada .acciones .boton{padding:0 11px;font-size:16px}.avisos li:nth-child(3){display:none}.oir{right:8px;gap:6px;padding:0 12px 0 9px;font-size:14px}}
 @media (max-width:699px) and (max-height:729px){.avisos li:nth-child(3){display:none}}
-@media (max-width:699px) and (max-height:560px){.portada{--alto:182px}.avisos{top:12px}}
+@media (max-width:699px) and (max-height:560px){.portada{--alto:182px}.avisos{top:12px}.avisos li:nth-child(2){display:none}}

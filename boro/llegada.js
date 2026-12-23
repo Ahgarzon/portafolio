@@ -2,7 +2,7 @@
 // El sitio también responde sin candado: quien llegue así pasa a la dirección segura.
 if (location.href.startsWith('http://angelszs.site/')) location.protocol = 'https:';
 // Instagram, TikTok y Facebook le agregan un rastreador a la dirección: se quita.
-if (location.search) history.replaceState(null, '', location.origin + location.pathname + location.hash);
+else if (location.search) history.replaceState(null, '', location.origin + location.pathname + location.hash);
 
 const donde = navigator.userAgent, meta = /Instagram|FBAN|FBAV/.test(donde), tiktok = /musical_ly|trill|Bytedance|TikTok/i.test(donde);
 const ayuda = document.querySelector('.ayuda'), muestra = () => { ayuda.hidden = false; };
