@@ -4,6 +4,20 @@
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
   function todos(sel, base) { return Array.prototype.slice.call((base || document).querySelectorAll(sel)); }
 
+  // Pauta: a quien llega por un anuncio, el mensaje de WhatsApp le dice al final de cuál.
+  // El enlace del anuncio va así: /zosa/zosasell/?utm_source=instagram&utm_campaign=tiendas
+  // No guarda datos de la persona ni manda nada a otro sitio.
+  var anuncio = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    anuncio = ['utm_source', 'utm_campaign', 'utm_content'].map(function (k) {
+      return (q.get(k) || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    }).filter(Boolean).join(' / ');
+    if (anuncio) sessionStorage.setItem('zosa-anuncio', anuncio);
+    else anuncio = sessionStorage.getItem('zosa-anuncio') || '';
+  } catch (e) { /* sin memoria del navegador, el mensaje sale igual, sin el anuncio */ }
+  if (anuncio) todos('a[href^="https://wa.me/"]').forEach(function (a) { a.href += encodeURIComponent('\n\n(Los vi en: ' + anuncio + ')'); });
+
   // Menú del celular: se cierra al elegir una parte o con Escape.
   todos('.menu-celular').forEach(function (menu) {
     todos('a', menu).forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
@@ -84,44 +98,6 @@
     };
     plegar();
     if (angosto.addEventListener) angosto.addEventListener('change', plegar);
-  }
-
-  // Los 33 proyectos. En computador, primero los nombres, y el botón abre las frases.
-  // En celular, cinco grupos cerrados: al tocar uno salen sus proyectos con su frase.
-  var indice = document.getElementById('indice'), ver = document.getElementById('ver-frases');
-  if (indice && ver) {
-    var decir = function (breve) {
-      indice.classList.toggle('breve', breve);
-      ver.setAttribute('aria-expanded', String(!breve));
-      ver.textContent = breve ? 'Ver qué hace cada uno' : 'Ver sólo los nombres';
-    };
-    var abrir = function (boton, si) {
-      boton.setAttribute('aria-expanded', String(si));
-      boton.parentNode.nextElementSibling.hidden = !si;
-    };
-    var acomodar = function () {
-      var celular = angosto.matches;
-      ver.hidden = celular;
-      decir(!celular);
-      todos('.grupo h4', indice).forEach(function (h) {
-        var b = h.querySelector('button');
-        if (celular && !b) {
-          b = document.createElement('button');
-          b.type = 'button';
-          while (h.firstChild) b.appendChild(h.firstChild);
-          h.appendChild(b);
-          b.addEventListener('click', function () { abrir(b, b.getAttribute('aria-expanded') !== 'true'); });
-          abrir(b, false);
-        } else if (!celular && b) {
-          abrir(b, true);
-          while (b.firstChild) h.insertBefore(b.firstChild, b);
-          h.removeChild(b);
-        }
-      });
-    };
-    acomodar();
-    if (angosto.addEventListener) angosto.addEventListener('change', acomodar);
-    ver.addEventListener('click', function () { decir(!indice.classList.contains('breve')); });
   }
 
   // Cierre: la hora de quien está mirando.
