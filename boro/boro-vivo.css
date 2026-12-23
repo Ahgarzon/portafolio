@@ -1,7 +1,6 @@
-/* Boro. Pon <span class="boro"><img src="assets/boro.webp" width="800" height="1200" alt="Boro, un castor con gafas y armadura"></span> y dale sólo el ancho. */
+/* Boro. Pon <span class="boro"><img src="assets/boro.webp" width="800" height="1200" alt="Boro, un castor con gafas y armadura"></span> dentro de un marco y dale sólo el ancho. */
 .boro{position:relative;display:block;aspect-ratio:1024/1536;user-select:none;-webkit-user-select:none}
 .boro>img{position:absolute;inset:0;width:100%;height:100%}
-.boro.vivo>img{visibility:hidden}
-.boro-capas,.boro-cara,.boro-capa{position:absolute;display:block;max-width:none;pointer-events:none}
-.boro-capas{inset:0}
-.boro-capa,.boro-cara{will-change:transform}
+/* cuando ya se mueve, la imagen fija se vuelve transparente: quien usa lector de pantalla la sigue encontrando */
+.boro.vivo>img,.vivo>img.plano,.vivo>picture>img{opacity:0}
+.boro-lienzo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
