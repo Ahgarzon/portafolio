@@ -86,7 +86,8 @@
     if (angosto.addEventListener) angosto.addEventListener('change', plegar);
   }
 
-  // Los 34 proyectos: primero los nombres; el botón abre las frases.
+  // Los 33 proyectos. En computador, primero los nombres, y el botón abre las frases.
+  // En celular, cinco grupos cerrados: al tocar uno salen sus proyectos con su frase.
   var indice = document.getElementById('indice'), ver = document.getElementById('ver-frases');
   if (indice && ver) {
     var decir = function (breve) {
@@ -94,8 +95,32 @@
       ver.setAttribute('aria-expanded', String(!breve));
       ver.textContent = breve ? 'Ver qué hace cada uno' : 'Ver sólo los nombres';
     };
-    ver.hidden = false;
-    decir(true);
+    var abrir = function (boton, si) {
+      boton.setAttribute('aria-expanded', String(si));
+      boton.parentNode.nextElementSibling.hidden = !si;
+    };
+    var acomodar = function () {
+      var celular = angosto.matches;
+      ver.hidden = celular;
+      decir(!celular);
+      todos('.grupo h4', indice).forEach(function (h) {
+        var b = h.querySelector('button');
+        if (celular && !b) {
+          b = document.createElement('button');
+          b.type = 'button';
+          while (h.firstChild) b.appendChild(h.firstChild);
+          h.appendChild(b);
+          b.addEventListener('click', function () { abrir(b, b.getAttribute('aria-expanded') !== 'true'); });
+          abrir(b, false);
+        } else if (!celular && b) {
+          abrir(b, true);
+          while (b.firstChild) h.insertBefore(b.firstChild, b);
+          h.removeChild(b);
+        }
+      });
+    };
+    acomodar();
+    if (angosto.addEventListener) angosto.addEventListener('change', acomodar);
     ver.addEventListener('click', function () { decir(!indice.classList.contains('breve')); });
   }
 
