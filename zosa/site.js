@@ -25,9 +25,9 @@
     var cual = viene.slice(1).filter(Boolean).join(' ');
     var vi = 'los vi en ' + (REDES[viene[0]] || viene[0] || 'un anuncio') + (cual ? ' (' + cual + ')' : '') + '. ';
     // Va después del saludo y no al final: varios mensajes terminan en blanco para que la persona escriba.
-    todos('a[href^="https://wa.me/"]').forEach(function (a) {
-      var p = a.href.split('?text=');
-      a.href = p[0] + '?text=' + encodeURIComponent(decodeURIComponent(p[1]).replace(/^Hola ZOSA, (.)/, function (x, letra) { return 'Hola ZOSA, ' + vi + letra.toUpperCase(); }));
+    todos('a[href^="https://api.whatsapp.com/"]').forEach(function (a) {
+      var p = a.href.split('&text=');
+      a.href = p[0] + '&text=' + encodeURIComponent(decodeURIComponent(p[1]).replace(/^Hola ZOSA, (.)/, function (x, letra) { return 'Hola ZOSA, ' + vi + letra.toUpperCase(); }));
     });
     // La agenda guarda la etiqueta en la cita. Sólo la ve quien la recibe.
     var etiqueta = DATOS.map(function (k, i) { return viene[i] ? k + '=' + viene[i] : ''; }).filter(Boolean).join('&');
