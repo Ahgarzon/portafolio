@@ -91,7 +91,8 @@ html:not(.js) .afiche,html:not(.js) .proyecta{display:none}
 /* mandos del video */
 .mandos{position:absolute;inset:auto 0 0;z-index:3;padding:64px 12px 10px;background:linear-gradient(transparent,rgba(2,6,18,.9) 58%);opacity:0;pointer-events:none;transition:opacity .22s}
 .pantalla:not(.andando) .mandos,.pantalla:not(.andando) .salto{display:none}
-.andando.mandando .mandos,.andando .mandos:has(:focus-visible){opacity:1;pointer-events:auto}
+.andando.mandando .mandos{opacity:1;pointer-events:auto}
+.andando .mandos:has(:focus-visible){opacity:1;pointer-events:auto} /* aparte: un navegador sin :has() bota la regla entera */
 .teclas{display:flex;align-items:center}
 .teclas button{flex:none;width:46px;height:46px;border:0;border-radius:50%;padding:0;background:none;display:grid;place-items:center;color:var(--texto)}
 .teclas button:active{transform:scale(.94)}.teclas button[aria-pressed=true]{color:var(--tinta);background:var(--claro)}

@@ -50,7 +50,7 @@ arranca.addEventListener('click', () => {
   if (!cinta.src) cinta.src = CARPETA + (alto ? 'presentacion-vertical.mp4' : 'presentacion.mp4');
   if (cinta.textTracks[0]) cinta.textTracks[0].mode = 'hidden'; // las palabras ya salen en el video; los subtítulos quedan en su botón
   sala.classList.add('andando'); asoma();
-  cinta.play().then(() => mando('anda').focus({ preventScroll: true })).catch(() => { if (cinta.error || cinta.networkState === 3) recoge(); });
+  cinta.play().then(() => { const f = document.activeElement; if (!f || f === document.body || sala.contains(f)) mando('anda').focus({ preventScroll: true }); }).catch(() => { if (cinta.error || cinta.networkState === 3) recoge(); });
 });
 uno('.teclas', sala).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { manda[b.dataset.mando](); asoma(); } });
 avance.addEventListener('input', () => { cinta.currentTime = +avance.value; marca(); asoma(); });
