@@ -1,6 +1,10 @@
 /* Boro. Pon <span class="boro"><img src="assets/boro.webp" width="800" height="1200" alt="Boro, un castor con gafas y armadura"></span> dentro de un marco y dale sólo el ancho. */
-.boro{position:relative;display:block;aspect-ratio:1024/1536;user-select:none;-webkit-user-select:none}
+.boro{position:relative;display:block;aspect-ratio:1024/1536;transform-origin:50% 80%;user-select:none;-webkit-user-select:none}
 .boro>img{position:absolute;inset:0;width:100%;height:100%}
-/* cuando ya se mueve, la imagen fija se vuelve transparente: quien usa lector de pantalla la sigue encontrando */
-.boro.vivo>img,.vivo>img.plano,.vivo>picture>img{opacity:0}
-.boro-lienzo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* su boca, puesta justo encima de la de la imagen */
+.boca{position:absolute;left:37.6953%;top:16.276%;width:26.9531%;height:11.7188%;pointer-events:none}
+/* toda la figura se mece apenas, como si respirara */
+@media (prefers-reduced-motion:no-preference){.boro{animation:mece 4.6s ease-in-out infinite alternate}}
+@keyframes mece{from{rotate:-.28deg;translate:0 .1%}to{rotate:.28deg;translate:0 -.2%}}
+/* cuando una escena ya tiene luz, su imagen fija se vuelve transparente: quien usa lector de pantalla la sigue encontrando */
+.vivo>img.plano,.vivo>picture>img{opacity:0}
