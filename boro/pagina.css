@@ -87,6 +87,26 @@ html:not(.js) .afiche,html:not(.js) .proyecta{display:none}
 .proyecta{position:absolute;inset:0;width:100%;border:0;background:none;display:grid;place-items:end center;padding:0 0 13%}
 .proyecta .i{width:92px;height:92px;padding:27px 24px 27px 29px;border-radius:50%;background:var(--claro);color:var(--tinta);fill:currentColor;box-shadow:0 0 0 12px rgba(238,247,255,.2);transition:transform .2s var(--suelta)}
 .proyecta:focus-visible{outline-offset:-6px}
+.pantalla{container-type:inline-size}.pantalla video{touch-action:manipulation}
+/* mandos del video */
+.mandos{position:absolute;inset:auto 0 0;z-index:3;padding:64px 12px 10px;background:linear-gradient(transparent,rgba(2,6,18,.9) 58%);opacity:0;pointer-events:none;transition:opacity .22s}
+.pantalla:not(.andando) .mandos,.pantalla:not(.andando) .salto{display:none}
+.andando.mandando .mandos,.andando .mandos:has(:focus-visible){opacity:1;pointer-events:auto}
+.teclas{display:flex;align-items:center}
+.teclas button{flex:none;width:46px;height:46px;border:0;border-radius:50%;padding:0;background:none;display:grid;place-items:center;color:var(--texto)}
+.teclas button:active{transform:scale(.94)}.teclas button[aria-pressed=true]{color:var(--tinta);background:var(--claro)}
+.teclas .i{width:29px;height:29px}.teclas text{font-family:Inter,sans-serif}.teclas use[href='#i-corre']{fill:currentColor}
+.crono{margin:0 auto 0 6px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.avance{--va:0%;display:block;width:calc(100% - 16px);height:30px;margin:0 8px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.avance::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--luz-lisa) var(--va),rgba(238,247,255,.32) var(--va))}
+.avance::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--luz-lisa) var(--va),rgba(238,247,255,.32) var(--va))}
+.avance::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px rgba(0,8,30,.6)}
+.avance::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
+@container (max-width:420px){.mandos{padding:56px 4px 6px}.crono{display:none}.teclas{justify-content:space-between}.teclas button{width:44px;height:44px}.teclas .i{width:27px;height:27px}}
+.salto{position:absolute;z-index:2;top:calc(50% - 40px);width:96px;height:80px;display:grid;place-items:center;border-radius:40px;background:rgba(3,10,28,.72);font-size:26px;font-weight:800;opacity:0;pointer-events:none}
+.salto.izq{left:12%}.salto.der{right:12%}.salto.ya{animation:salto .75s ease-out}
+@keyframes salto{0%{opacity:0;transform:scale(.8)}18%{opacity:1;transform:none}62%{opacity:1}100%{opacity:0}}
+.pantalla:fullscreen{width:100%;height:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:auto;box-shadow:none}.pantalla:fullscreen video{object-fit:contain}
 .proyeccion .nota{margin-top:20px}
 
 /* 3 · el escritorio de noche */
