@@ -30,7 +30,7 @@ export function ponBoca(sitio, carpeta = 'assets/') {
 }
 
 // las medidas de cada imagen de las escenas
-const ESCENA = { ideas: [1122, 1402], noche: [1122, 1402], tierra: [1122, 1402] };
+const ESCENA = { tierra: [1122, 1402] };
 let M = null, motor = null, apagado = false, densidad = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.6 : 1.5); const vivos = [], pedidas = {};
 const prende = () => motor ||= import('./boro-motor.js').then((m) => { M = new m.Motor(); M.c.addEventListener('webglcontextlost', apaga); }).catch(() => { apagado = true; });
 const pide = (n, url, w, h) => pedidas[n] ||= M.carga(n, url, w, h);

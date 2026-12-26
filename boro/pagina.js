@@ -1,6 +1,5 @@
 import { ponBoca, ponEscena } from './boro-vivo.js';
 const uno = (s, d = document) => d.querySelector(s), todos = (s, d = document) => [...d.querySelectorAll(s)];
-const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const CARPETA = new URL('assets/', import.meta.url).href; // las copias de cada red usan estos mismos archivos
 document.documentElement.classList.add('js');
 
@@ -10,16 +9,18 @@ menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = f
 document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; uno('summary', menu).focus(); } });
 
-// portada: Boro habla sólo con la boca, al ritmo de su voz
+// portada: Boro contesta en voz alta. Sólo mueve la boca, al ritmo de su voz, y se ilumina el renglón que va diciendo
 const habla = ponBoca(uno('#boro-portada'), CARPETA);
-const CURVA = '0000000000000000000006jpqrpgbbhja3000000034558eeca8426eiknjdijf93000000000000016birul843465430004beecb7118cc878999a95116cbaa962005cfeb83015cmrma51049710169510049gpuslb30000000000000000004bfkold6237999aaaafqvsjihic303bmrmf88jtvwvvsi500000003dmpld6amqkbaa8400019nvvwvrf830000000004cgeba6103bec9887636cdeea67778dkj722225dhhhe810000000000000000016dhgdb823hqmebee810049cbaadgd4004aa64446aa7203fpspe642169889emnhfefb5324did855bfebcimf620002ftvrd4336httf201csvvsd43432331'; // qué tanto abre la boca, cuarenta veces por segundo
-const oir = uno('.oir'); let voz = null;
-const calla = () => oir.setAttribute('aria-pressed', 'false');
+const CURVA = '0003ahruj63348cccdeb8ajtul9118hpvvma99beeb79ba84000159bbaaa9633215741000000000000003cfc715gklga6118hnuvm7007hlmllh9200349ffb8789eie4002dqvvvrga85105enspe5202drp800398679itvvvl73420000000000000015bgkg842589adfea78acc73138dfedlrlbcgea96238abeig868bfgc63324889emnc7dhe71005abbcee714goicjttj7101332000000000000006nvvpf712eqpf977dje635dia546963339krqlccd610244310000005aca40008pvvvqf9778hsumb8bhf841004acdcfg913iushjqojc87agkkh910155335300000000000000016dea5448efc6148accbaabbbabb823eklg6003bgjkjfc9300019ghdbdb403ahnqjcaeiiif737chqui40017fgb3014659eb3'; // qué tanto abre la boca, cuarenta veces por segundo
+const RENGLONES = [0, 2, 4.8, 7.7, 11.15]; // a los cuántos segundos empieza cada uno
+const oir = uno('.oir'), parte = uno('.parte'); let voz = null;
+const sigue = () => { if (voz.paused || voz.ended) return; const n = RENGLONES.filter((s) => voz.currentTime >= s).length - 1; if (parte.dataset.va !== String(n)) parte.dataset.va = n; requestAnimationFrame(sigue); };
+const calla = () => { oir.setAttribute('aria-pressed', 'false'); delete parte.dataset.va; };
 oir.addEventListener('click', () => {
   if (voz && !voz.paused) { voz.pause(); return; }
-  if (!voz) { voz = new Audio(CARPETA + 'hola.mp3'); voz.addEventListener('pause', calla); voz.addEventListener('ended', calla); }
+  if (!voz) { voz = new Audio(CARPETA + 'respuesta.mp3'); voz.addEventListener('pause', calla); voz.addEventListener('ended', calla); }
   voz.currentTime = 0;
-  voz.play().then(() => { oir.setAttribute('aria-pressed', 'true'); habla(voz, CURVA); }).catch(calla);
+  voz.play().then(() => { oir.setAttribute('aria-pressed', 'true'); habla(voz, CURVA); sigue(); }).catch(calla);
 });
 
 // video: nada se descarga hasta tocarlo. Los mandos son nuestros para retroceder y adelantar de a 5 segundos
@@ -72,39 +73,11 @@ for (const v of ['timeupdate', 'loadedmetadata', 'seeked']) cinta.addEventListen
 cinta.addEventListener('volumechange', () => cinta.muted ? cambia('sonido', 'mudo', 'Poner el sonido') : cambia('sonido', 'sonido', 'Quitar el sonido'));
 cinta.addEventListener('error', recoge);
 
-// ¿Qué le pedirías primero?
-let relojes = [];
-const botones = todos('.frases button'), escenas = todos('.escena');
-// desde el primer movimiento las imágenes se piden con cuatro pantallas de ventaja: ninguna escena aparece vacía
+// desde el primer movimiento las imágenes se piden con cuatro pantallas de ventaja: ninguna aparece vacía
 addEventListener('scroll', () => {
   const pide = window.IntersectionObserver && new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; pide.unobserve(e.target); } }), { rootMargin: '400% 0px' });
   if (pide) todos('img[loading=lazy]').forEach((i) => pide.observe(i));
 }, { once: true, passive: true });
-function muestra(id) {
-  relojes.forEach(clearTimeout); relojes = [];
-  botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.escena === id)));
-  escenas.forEach((s) => s.classList.toggle('activa', s.id === id));
-  const turno = (p) => +(p.dataset.turno || 0), pasos = todos('.paso', uno('#' + id)).sort((a, b) => turno(a) - turno(b));
-  todos('.paso.falta').forEach((p) => p.classList.remove('falta'));
-  if (quieto.matches) return;
-  pasos.forEach((p, k) => { if (k) p.classList.add('falta'); });
-  let t = 0;
-  pasos.forEach((p, k) => { if (!k) return; t += k === 1 ? 750 : 480; relojes.push(setTimeout(() => p.classList.remove('falta'), t)); });
-}
-// al tocar una frase cambia el ejemplo y la página se queda donde está. En el celular sólo corre la fila de frases
-const fila = uno('.frases');
-botones.forEach((b) => b.addEventListener('click', () => {
-  muestra(b.dataset.escena);
-  if (fila.scrollWidth > fila.clientWidth) fila.scrollTo({ left: b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2, behavior: quieto.matches ? 'auto' : 'smooth' });
-}));
 
-// las escenas grandes tienen luz y profundidad
-for (const [sitio, pose] of [['.abre .plano', 'ideas'], ['.noche .plano', 'noche'], ['.cuadroFinal img', 'tierra']]) ponEscena(uno(sitio), pose, CARPETA);
-
-// el momento grande: amanece al llegar al cierre
-const cierre = uno('.cierre');
-if (window.IntersectionObserver && !quieto.matches) {
-  cierre.classList.add('espera');
-  const alba = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cierre.classList.remove('espera'); alba.disconnect(); } }, { threshold: 0.35 });
-  alba.observe(uno('.cuadroFinal'));
-}
+// la escena del cierre tiene luz y profundidad
+ponEscena(uno('.cuadroFinal img'), 'tierra', CARPETA);
