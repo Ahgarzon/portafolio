@@ -20,6 +20,7 @@ oir.addEventListener('click', () => {
   if (voz && !voz.paused) { voz.pause(); return; }
   if (!voz) { voz = new Audio(CARPETA + 'respuesta.mp3'); voz.addEventListener('pause', calla); voz.addEventListener('ended', calla); }
   voz.currentTime = 0;
+  const tapa = uno('.barra').offsetHeight + 12 - uno('.actor').getBoundingClientRect().top; if (tapa > 0) scrollBy(0, -tapa); // que se le vea la cara mientras habla
   voz.play().then(() => { oir.setAttribute('aria-pressed', 'true'); habla(voz, CURVA); sigue(); }).catch(calla);
 });
 

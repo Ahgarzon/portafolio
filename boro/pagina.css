@@ -90,6 +90,7 @@ section{position:relative;isolation:isolate;padding:var(--aire) var(--orilla)}
 .oir .calla,.oir[aria-pressed=true] .di{display:none}.oir[aria-pressed=true] .calla{display:inline}
 .oir[aria-pressed=true]{background:var(--boton);color:var(--tinta)}.oir[aria-pressed=true] .i{color:inherit}
 html:not(.js) .oir{display:none}
+@media (max-width:699px){.parte{display:flex;flex-direction:column}.parte .oir{order:1;margin:14px 0 2px}.parte .hoja{order:2}} /* cerca de Boro, para verlo hablar */
 /* mientras lo cuenta, se ilumina lo que va diciendo */
 .parte [data-dice]{transition:opacity .25s}
 .parte[data-va] [data-dice]{opacity:.42}
@@ -252,7 +253,7 @@ html:not(.js) .afiche,html:not(.js) .proyecta{display:none}
   .portada{padding-top:52px}.portada .guion{max-width:640px}
   .demo{max-width:520px;margin:34px auto 0}.actor{height:280px}.actor .boro{width:380px}
   .parte{padding:22px 24px 22px}.parte .cabeza b{font-size:20px}
-  .consultas>li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:36px;padding:36px 0}.consultas h3{font-size:28px}.consultas h3+p{margin:10px 0 0}.consultas .avances li{grid-template-columns:128px 1fr;gap:14px}
+  .consultas>li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:36px;padding:36px 0}.consultas h3{font-size:28px}.consultas h3+p{margin:10px 0 0}.consultas .avances li{grid-template-columns:140px 1fr;gap:14px}
   .proyeccion .pantalla{width:auto;aspect-ratio:16/9;margin:34px var(--orilla) 0}.proyecta{padding:0;place-items:center}
   .franja{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);column-gap:18px;padding:22px 24px;align-items:center}.franja .i{width:32px;height:32px}.franja .hora{grid-column:2}.franja h3{grid-column:2}.dice{grid-area:1/3/3/4;margin:0}
   .dias li{display:grid;grid-template-columns:150px 1fr;column-gap:20px;padding:22px 24px}.dia{grid-area:1/1;font-size:20px}.dia+.hora{grid-area:2/1;margin:0}.dias h3{grid-area:1/2;margin:0}.dias h3+p{grid-area:2/2}
