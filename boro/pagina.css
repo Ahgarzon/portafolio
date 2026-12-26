@@ -173,7 +173,7 @@ html:not(.js) .afiche,html:not(.js) .proyecta{display:none}
 .pie-pieza{padding:18px 20px 22px}.pie-pieza h3{font-size:20px}.pie-pieza p{margin-top:8px;color:var(--suave)}.pie-pieza p b{color:var(--texto)}.pie-pieza p+p{margin-top:4px}
 .foto{position:relative;flex:1;min-height:0;overflow:hidden;background:#13294a}
 .informe .foto{padding:20px 6px 0}.informe .foto img{width:100%}
-.cuadro .foto{height:230px;flex:none;padding:22px 0 0 20px}.cuadro .foto img{width:132%;max-width:none;border-radius:9px 0 0}
+.cuadro .foto{height:300px;flex:none;display:grid;align-items:center;padding:0 0 0 20px}.cuadro .foto img{width:142%;max-width:none;border-radius:9px 0 0 9px}
 .contrato .foto{height:300px;flex:none}.contrato .foto img{width:112%;max-width:none;margin:-92px 0 0 -6%;clip-path:inset(0 7.5%)} /* una hoja sobre el azul */
 .cartel .foto{padding:22px;display:grid;place-items:center}.cartel .foto img{width:min(100%,300px);border-radius:12px}
 .sitio .foto{padding:18px 18px 0}.sitio .foto img{border-radius:12px 12px 0 0}
@@ -185,6 +185,7 @@ html:not(.js) .afiche,html:not(.js) .proyecta{display:none}
 @media (max-width:699px){
   .piezas{display:flex;gap:12px;margin-inline:calc(var(--orilla)*-1);padding:0 var(--orilla) 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--orilla);scrollbar-width:none}
   .piezas::-webkit-scrollbar{display:none}.pieza{flex:0 0 min(86%,340px);scroll-snap-align:start}
+  .pieza .foto{flex:none;height:300px}.informe .foto,.sitio .foto{display:grid;align-items:center;padding:0 6px}.sitio .foto{padding:0 18px}.sitio .foto img{border-radius:12px}.cartel .foto img{width:min(100%,250px)}
 }
 
 /* 8 · la lista completa */
@@ -262,7 +263,7 @@ html:not(.js) .afiche,html:not(.js) .proyecta{display:none}
   .franja{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);column-gap:18px;padding:22px 24px;align-items:center}.franja .i{width:32px;height:32px}.franja .hora{grid-column:2;align-self:end}.franja h3{grid-column:2;align-self:start}.dice{grid-area:1/3/3/4;margin:0}
   .dias li{display:grid;grid-template-columns:150px 1fr;column-gap:20px;padding:22px 24px}.dia{grid-area:1/1;font-size:20px}.dia+.hora{grid-area:2/1;margin:0}.dias h3{grid-area:1/2;margin:0}.dias h3+p{grid-area:2/2}
   .puntos{grid-template-columns:1fr 1fr;gap:18px 32px}.ficha{padding:32px 34px 28px}
-  .piezas{grid-template-columns:1fr 1fr;gap:20px}.lejos,.informe{grid-column:1/-1}.contrato .foto{height:340px}.lejos{min-height:560px}.informe .foto{padding:30px 60px 0}
+  .piezas{grid-template-columns:1fr 1fr;gap:20px}.lejos,.informe{grid-column:1/-1}.contrato .foto,.cuadro .foto{height:340px}.lejos{min-height:560px}.informe .foto{padding:30px 60px 0}
   .areas{grid-template-columns:1fr 1fr;column-gap:40px}.areas article{align-content:start;padding:24px 0 30px;gap:12px}.areas h3{font-size:21px}.areas li{padding-block:4px}
   .reglas{grid-template-columns:1fr 1fr;gap:34px 40px}
   .reparto li{display:grid;grid-template-columns:150px 1fr;column-gap:20px;padding:22px 24px}.reparto li p{margin:0}.reparto .estado{justify-self:start}.cuidados{grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:48px}
@@ -289,7 +290,7 @@ html:not(.js) .afiche,html:not(.js) .proyecta{display:none}
   .cerebro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(56px,6vw,96px);align-items:center}.puntos{grid-template-columns:1fr;gap:16px;margin-top:32px}.ficha{margin:0;padding:36px 40px 30px}
   .proyeccion .rotulo{display:flex;align-items:end;justify-content:space-between;gap:40px}.proyeccion .rotulo p{padding-bottom:6px}.proyeccion .pantalla{margin-top:44px;border-radius:24px}.proyecta .i{width:112px;height:112px;padding:34px 30px 34px 37px}
   .piezas{grid-template-columns:repeat(12,1fr);margin-top:56px}.informe{grid-column:span 7}.cuadro{grid-column:span 5}.contrato{grid-column:span 5}.lejos{grid-column:span 7;min-height:0}.sitio{grid-column:span 7}.cartel{grid-column:span 5}
-  .informe .foto{padding:34px 60px 0;height:440px;flex:none}.contrato .foto{height:400px}.contrato .foto img{width:106%;margin:-156px 0 0 -3%;clip-path:inset(0 6.5%)}.cuadro .foto{height:440px;padding:40px 0 0 34px}.cuadro .foto img{width:150%}.sitio .foto{padding:28px 40px 0;height:400px;flex:none}.cartel .foto{padding:30px}.cartel .foto img{width:340px}.pie-pieza{padding:22px 26px 26px}.pie-pieza h3{font-size:22px}.lejos .plano{object-position:50% 36%}.lejos h3{max-width:20em}
+  .informe .foto{padding:34px 60px 0;height:440px;flex:none}.contrato .foto{height:400px}.contrato .foto img{width:106%;margin:-156px 0 0 -3%;clip-path:inset(0 6.5%)}.cuadro .foto{display:block;height:440px;padding:40px 0 0 34px}.cuadro .foto img{width:150%;border-radius:9px 0 0}.sitio .foto{padding:28px 40px 0;height:400px;flex:none}.cartel .foto{padding:30px}.cartel .foto img{width:340px}.pie-pieza{padding:22px 26px 26px}.pie-pieza h3{font-size:22px}.lejos .plano{object-position:50% 36%}.lejos h3{max-width:20em}
   .areas{grid-template-columns:repeat(3,1fr);column-gap:56px;margin-top:52px}.areas article{grid-template-columns:28px 1fr;padding:28px 0 40px;gap:14px}.areas article>.i{width:28px;height:28px}.areas h3{font-size:22px}
   .reglas{grid-template-columns:repeat(3,1fr);gap:44px 56px;margin-top:52px}
   .reparto{margin-top:56px}.reparto ul{display:grid;grid-template-columns:repeat(3,1fr)}.reparto li{display:block;padding:28px 28px 34px}.reparto li+li{border-left:1px solid var(--borde)}.reparto li p{margin-top:18px}.reparto li b{margin-bottom:8px;font-size:21px}
