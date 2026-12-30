@@ -29,7 +29,7 @@ const sala = uno('.pantalla'), cinta = uno('video', sala), arranca = uno('.proye
 const icono = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`, boton = (m, n, d) => `<button type="button" data-mando="${m}" aria-label="${d}" title="${d}">${icono(n)}</button>`;
 const reloj = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 cinta.controls = false;
-sala.insertAdjacentHTML('beforeend', `<p class="salto" aria-hidden="true"></p><div class="mandos" role="group" aria-label="Controles del video"><input type="range" class="avance" min="0" max="61" step="0.1" value="0" aria-label="Avance del video"><div class="teclas">${boton('atras', 'atras5', 'Retroceder 5 segundos')}${boton('anda', 'pausa', 'Pausar')}${boton('adelante', 'adelante5', 'Adelantar 5 segundos')}<span class="crono">0:00</span>${boton('letras', 'letras', 'Subtítulos')}${boton('sonido', 'sonido', 'Quitar el sonido')}${boton('grande', 'grande', 'Pantalla completa')}</div></div>`);
+sala.insertAdjacentHTML('beforeend', `<p class="salto" aria-hidden="true"></p><div class="mandos" role="group" aria-label="Controles del video"><input type="range" class="avance" min="0" max="83" step="0.1" value="0" aria-label="Avance del video"><div class="teclas">${boton('atras', 'atras5', 'Retroceder 5 segundos')}${boton('anda', 'pausa', 'Pausar')}${boton('adelante', 'adelante5', 'Adelantar 5 segundos')}<span class="crono">0:00</span>${boton('letras', 'letras', 'Subtítulos')}${boton('sonido', 'sonido', 'Quitar el sonido')}${boton('grande', 'grande', 'Pantalla completa')}</div></div>`);
 const mando = (m) => uno(`[data-mando=${m}]`, sala), avance = uno('.avance', sala), tiempo = uno('.crono', sala), aviso = uno('.salto', sala);
 let reposo = 0, toque = 0;
 const cambia = (m, n, d) => { const b = mando(m); uno('use', b).setAttribute('href', '#i-' + n); b.setAttribute('aria-label', d); b.title = d; };
@@ -37,9 +37,9 @@ const esconde = () => { clearTimeout(reposo); if (!cinta.paused) sala.classList.
 const asoma = () => { sala.classList.add('mandando'); clearTimeout(reposo); reposo = setTimeout(esconde, 2600); };
 const recoge = () => sala.classList.remove('andando', 'mandando');
 const anda = () => { if (cinta.paused) cinta.play().catch(() => {}); else cinta.pause(); asoma(); };
-const marca = () => { const d = cinta.duration || 61, t = cinta.currentTime; avance.max = d; avance.value = t; avance.style.setProperty('--va', (t / d * 100).toFixed(2) + '%'); avance.setAttribute('aria-valuetext', `${reloj(t)} de ${reloj(d)}`); tiempo.textContent = `${reloj(t)} / ${reloj(d)}`; };
+const marca = () => { const d = cinta.duration || 83, t = cinta.currentTime; avance.max = d; avance.value = t; avance.style.setProperty('--va', (t / d * 100).toFixed(2) + '%'); avance.setAttribute('aria-valuetext', `${reloj(t)} de ${reloj(d)}`); tiempo.textContent = `${reloj(t)} / ${reloj(d)}`; };
 const salta = (s) => {
-  cinta.currentTime = Math.min((cinta.duration || 61) - .05, Math.max(0, cinta.currentTime + s)); marca(); asoma();
+  cinta.currentTime = Math.min((cinta.duration || 83) - .05, Math.max(0, cinta.currentTime + s)); marca(); asoma();
   aviso.textContent = `${s < 0 ? '−' : '+'}${Math.abs(s)} s`; aviso.className = 'salto ' + (s < 0 ? 'izq' : 'der'); void aviso.offsetWidth; aviso.classList.add('ya');
 };
 const amplia = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (sala.requestFullscreen) sala.requestFullscreen().catch(() => {}); else if (cinta.webkitEnterFullscreen) cinta.webkitEnterFullscreen(); };
