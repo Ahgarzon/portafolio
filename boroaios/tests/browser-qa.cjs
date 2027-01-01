@@ -66,7 +66,7 @@ for(const width of [360,390,768,1440]){
     await page.locator('[data-plan="Personal / Emprendedores"]').click();assert.equal(await page.locator('#plan').inputValue(),'Personal / Emprendedores');
     await page.evaluate(()=>{window.open=url=>{window.__preparedURL=url;return null}});
     await page.locator('#name').fill('Prueba ficticia');await page.locator('#need').fill('Construir una aplicación de ejemplo');await page.locator('#contact-form button[type=submit]').click();
-    assert.match(await page.evaluate(()=>window.__preparedURL),/^https:\/\/wa\.me\/573237451221\?text=/);
+    assert.match(await page.evaluate(()=>window.__preparedURL),/^https:\/\/wa\.me\/573148335544\?text=/);
   });
   if(width===390)await check('mobile menu, touch targets and offscreen suspension',async()=>{
     await page.locator('#menu').click();assert.equal(await page.locator('#menu').getAttribute('aria-expanded'),'true');await page.keyboard.press('Escape');assert.equal(await page.locator('#menu').getAttribute('aria-expanded'),'false');
