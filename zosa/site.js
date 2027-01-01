@@ -4,8 +4,8 @@
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
   function todos(sel, base) { return Array.prototype.slice.call((base || document).querySelectorAll(sel)); }
 
-  // Pauta: a quien llega por un anuncio, el mensaje de WhatsApp le dice de dónde viene. La cita también.
-  // El enlace del anuncio va así: /zosa/zosasell/?utm_source=instagram&utm_campaign=tiendas
+  // Origen: si el enlace trae etiqueta, el mensaje de WhatsApp dice de dónde viene la persona. La cita también.
+  // El enlace va así: /zosa/zosasell/?utm_source=instagram&utm_campaign=tiendas
   // La persona lee esa etiqueta en su propio mensaje: que sea corta y se entienda.
   var REDES = { ig: 'Instagram', instagram: 'Instagram', fb: 'Facebook', facebook: 'Facebook', tiktok: 'TikTok', google: 'Google' };
   var DATOS = ['utm_source', 'utm_campaign', 'utm_content'], viene = [];
@@ -34,61 +34,25 @@
     todos('a[href^="https://cal.com/"]').forEach(function (a) { a.href += '?' + etiqueta; });
   }
 
-  // El botón de la cabecera se enciende cuando el botón principal ya no se ve.
-  var arriba = document.querySelector('.titular .boton, .p-portada .boton'), fijo = document.querySelector('.cabecera-wa');
-  if (arriba && fijo && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (v) { fijo.classList.toggle('encendido', !v[0].isIntersecting); }, { rootMargin: '-64px 0px 0px' }).observe(arriba);
+  // En el Inicio, la barra de WhatsApp espera a que el botón principal ya no se vea.
+  var arriba = document.querySelector('.titular .boton');
+  if (arriba && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (v) {
+      document.documentElement.classList.toggle('wa-espera', v[v.length - 1].isIntersecting);
+    }, { rootMargin: '-64px 0px 0px' }).observe(arriba);
   }
 
-  // Menú del celular: se cierra al elegir una parte o con Escape.
+  // Menú del celular: se cierra al elegir una parte, con Escape o cuando el foco pasa a otro sitio de la página.
   todos('.menu-celular').forEach(function (menu) {
     todos('a', menu).forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
     });
-  });
-
-  // Portada: la frase que se toca abre su sistema. En celular también se desliza.
-  var escenario = document.getElementById('escenario');
-  if (escenario) {
-    var tira = document.getElementById('escenas'), escenas = todos('.escena', tira), frases = todos('#dichos a');
-    var ancha = window.matchMedia('(min-width: 700px)'), activa = 0, destino = -1;
-
-    var encender = function (i) {
-      activa = i;
-      escenario.style.setProperty('--i', i);
-      frases.forEach(function (a, n) { if (n === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      escenas.forEach(function (e, n) { e.classList.toggle('viva', n === i); });
-      if (audio && !audio.paused) audio.pause();
-    };
-    var ir = function (i, suave) {
-      encender(i);
-      if (ancha.matches) return;
-      destino = i;
-      tira.scrollTo({ left: tira.clientWidth * i, behavior: suave && !quieto.matches ? 'smooth' : 'auto' });
-      // Si el sistema quedó muy abajo, sube la lista para que se vea.
-      if (suave && escenario.getBoundingClientRect().top > 120) escenario.scrollIntoView({ block: 'start', behavior: quieto.matches ? 'auto' : 'smooth' });
-    };
-
-    escenario.classList.add('con-js');
-    frases.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); ir(i, true); }); });
-    tira.addEventListener('touchstart', function () { destino = -1; }, { passive: true });
-    tira.addEventListener('scroll', function () {
-      if (ancha.matches) return;
-      var i = Math.round(tira.scrollLeft / tira.clientWidth);
-      if (destino === i) destino = -1;
-      if (destino < 0 && i !== activa) encender(i);
-    }, { passive: true });
-    window.addEventListener('resize', function () { if (!ancha.matches) tira.scrollLeft = tira.clientWidth * activa; });
-    // El enlace de un anuncio abre su frase: /zosa/?escena=telefono. En celular sube la lista, para que se vea cuál es;
-    // en computador todo cabe junto al titular. También sirve /zosa/#telefono, que baja hasta el sistema.
-    var pedida = ''; try { pedida = new URLSearchParams(location.search).get('escena') || ''; } catch (e) { /* abre la primera */ }
-    escenas.forEach(function (e, i) {
-      if ('#' + e.id !== location.hash && e.id !== pedida) return;
-      ir(i, false);
-      if (e.id === pedida && !ancha.matches) escenario.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // Safari no da el foco a un enlace al tocarlo: ahí no hay destino, y el menú espera a que el toque funcione.
+    menu.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
     });
-  }
+  });
 
   // La llamada: el texto sigue al audio.
   var audio = document.getElementById('audio'), oir = document.getElementById('oir');
@@ -133,16 +97,33 @@
     if (angosto.addEventListener) angosto.addEventListener('change', plegar);
   }
 
-  // Cierre: la hora de quien está mirando.
-  var reloj = document.getElementById('reloj');
-  if (reloj) {
-    var dar = function () {
-      var f = new Date(), h = f.getHours(), m = f.getMinutes();
-      reloj.querySelector('b').textContent = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m;
-      reloj.querySelector('span').textContent = h < 12 ? 'a. m.' : 'p. m.';
+  // Formulario de «A la medida»: junta las respuestas y abre WhatsApp con el mensaje escrito.
+  // No llama a ningún servidor ni guarda nada. El origen ya viene puesto en el enlace (arriba).
+  var formulario = document.getElementById('formulario');
+  if (formulario) {
+    var ficha = formulario.querySelector('form'), campos = todos('textarea', ficha);
+    var salida = ficha.querySelector('.formulario-hecho a'), hecho = ficha.querySelector('.formulario-hecho span'), saludo = salida.href;
+    var avisar = function (c, falta) {
+      if (!c.required) return;
+      if (falta) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+      document.getElementById(c.getAttribute('aria-describedby')).textContent = falta ? ficha.dataset.falta : '';
     };
-    dar();
-    reloj.hidden = false;
-    setInterval(dar, 5000);
+    campos.forEach(function (c) {
+      c.addEventListener('input', function () { if (c.value.trim()) avisar(c, false); hecho.hidden = salida.hidden = true; });
+    });
+    ficha.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var vacios = campos.filter(function (c) { var falta = c.required && !c.value.trim(); avisar(c, falta); return falta; });
+      if (vacios.length) { vacios[0].focus(); return; }
+      salida.href = saludo + encodeURIComponent(campos.map(function (c) {
+        // Un emoji cortado por el límite de letras no se puede poner en un enlace.
+        var v = c.value.trim().replace(/[\ud800-\udbff](?![\udc00-\udfff])/g, '');
+        return v ? '\n\n*' + c.dataset.rotulo + ':* ' + v : '';
+      }).join(''));
+      hecho.hidden = salida.hidden = false;
+      salida.click();
+    });
+    formulario.hidden = false;
+    if (location.hash === '#formulario') formulario.scrollIntoView();
   }
 })();
